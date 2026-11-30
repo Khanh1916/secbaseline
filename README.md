@@ -7,7 +7,7 @@
 [![CI](https://github.com/Khanh1916/secbaseline/actions/workflows/ci.yml/badge.svg)](https://github.com/Khanh1916/secbaseline/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Khanh1916/secbaseline?style=flat-square)](https://github.com/Khanh1916/secbaseline/releases/latest)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](checklist/go.mod)
-[![Controls](https://img.shields.io/badge/controls-149-blueviolet?style=flat-square)](controls.yaml)
+[![Controls](https://img.shields.io/badge/controls-185-blueviolet?style=flat-square)](controls.yaml)
 [![Platforms](https://img.shields.io/badge/platforms-12-007ACC?style=flat-square)](#coverage)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -25,7 +25,7 @@
 
 ## Features
 
-- **149 CIS-style controls on 12 platforms**: Ubuntu, Debian, RHEL, Rocky Linux, CentOS, SUSE,
+- **185 CIS-style controls on 12 platforms**: Ubuntu, Debian, RHEL, Rocky Linux, CentOS, SUSE,
   Oracle Linux, Windows, Cisco IOS XE / IOS XR / NX-OS and Juniper Junos.
 - **CIS references**: reports and the platform READMEs give each check the recommendation numbers
   of the platform's CIS benchmark: RHEL 9 v2.0.0 (also cited by Rocky Linux, CentOS and Oracle
@@ -50,13 +50,13 @@
 
 | Platform | Directory | Controls | Check IDs |
 |---|---|:---:|---|
-| Ubuntu | [`ubuntu/`](ubuntu) | 90 | `1001`–`1090` |
-| Debian | [`debian/`](debian) | 90 | `11001`–`11090` |
-| Red Hat Enterprise Linux | [`redhat/`](redhat) | 91 | `2001`–`2091` |
-| Rocky Linux | [`rocky/`](rocky) | 91 | `3001`–`3091` |
-| CentOS | [`centos/`](centos) | 91 | `5001`–`5091` |
-| SUSE Linux Enterprise / openSUSE | [`suse/`](suse) | 91 | `200`–`290` |
-| Oracle Linux | [`oraclelinux/`](oraclelinux) | 91 | `100`–`190` |
+| Ubuntu | [`ubuntu/`](ubuntu) | 126 | `1001`–`1090`, `1101`–`1136` |
+| Debian | [`debian/`](debian) | 126 | `11001`–`11090`, `11101`–`11136` |
+| Red Hat Enterprise Linux | [`redhat/`](redhat) | 127 | `2001`–`2091`, `2102`–`2137` |
+| Rocky Linux | [`rocky/`](rocky) | 127 | `3001`–`3091`, `3102`–`3137` |
+| CentOS | [`centos/`](centos) | 127 | `5001`–`5091`, `5102`–`5137` |
+| SUSE Linux Enterprise / openSUSE | [`suse/`](suse) | 127 | `200`–`290`, `301`–`336` |
+| Oracle Linux | [`oraclelinux/`](oraclelinux) | 127 | `100`–`190`, `6101`–`6136` |
 | Windows | [`windows/`](windows) | 44 | `4001`–`4026`, `4037`–`4054` |
 | Cisco IOS XE | [`iosxe/`](iosxe) | 14 | `7001`–`7015` |
 | Juniper Junos | [`junos/`](junos) | 14 | `8001`–`8015` |
@@ -64,7 +64,8 @@
 | Cisco NX-OS | [`nxos/`](nxos) | 14 | `10001`–`10015` |
 
 Linux controls cover mounts and filesystems, kernel hardening, SELinux, banners, time sync,
-unneeded services, network parameters, firewall, SSH, logging, auditd, PAM and password policy.
+unneeded services, network parameters, firewall, SSH (options, algorithms, host keys), logging,
+auditd, PAM, password policy, local accounts, account file permissions, sudo and su.
 Windows controls cover password and lockout policy, audit policy, SMB, RDP, firewall, UAC,
 credential protection (WDigest, LSA, NTLMv2), AutoPlay, PowerShell logging and BitLocker.
 Each directory's README lists its controls; [`controls.yaml`](controls.yaml) is the full catalog.

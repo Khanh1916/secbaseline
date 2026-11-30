@@ -1,6 +1,6 @@
 # Debian checks
 
-CIS-style hardening checks for Debian, IDs `11001–11090`. Inventory collectors `11091–11100` are served by the Go binary (`checklist <id>`), not by scripts here.
+CIS-style hardening checks for Debian, IDs `11001–11090` and `11101–11136`. Inventory collectors `11091–11100` are served by the Go binary (`checklist <id>`), not by scripts here.
 
 Each script runs on the target host with no arguments, prints optional `INFO:` detail
 lines followed by exactly one `PASS: <reason>`, `FAIL: <reason>` or `NA: <reason>` line, and exits
@@ -30,7 +30,7 @@ sudo bash debian/11001.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (90)
+### Controls (126)
 
 CIS: recommendation numbers in the CIS Debian Linux 12 Benchmark v1.1.0.
 
@@ -126,6 +126,42 @@ CIS: recommendation numbers in the CIS Debian Linux 12 Benchmark v1.1.0.
 | [11088](11088.sh) | Ensure minimum days between password changes is 1 or more | 5.4.1.2 | `linux.auth.pass_min_days` |
 | [11089](11089.sh) | Ensure password expiration warning is 7 days or more | 5.4.1.3 | `linux.auth.pass_warn_age` |
 | [11090](11090.sh) | Ensure the inactive password lock (INACTIVE) is configured | 5.4.1.5 | `linux.auth.inactive_lock` |
+| [11101](11101.sh) | Ensure SSH PermitEmptyPasswords is disabled | 5.1.19 | `linux.ssh.ssh_permit_empty_passwords_disabled` |
+| [11102](11102.sh) | Ensure SSH IgnoreRhosts is enabled | 5.1.11 | `linux.ssh.ssh_ignore_rhosts_enabled` |
+| [11103](11103.sh) | Ensure SSH HostbasedAuthentication is disabled | 5.1.10 | `linux.ssh.ssh_hostbased_auth_disabled` |
+| [11104](11104.sh) | Ensure SSH PermitUserEnvironment is disabled | 5.1.21 | `linux.ssh.ssh_permit_user_environment_disabled` |
+| [11105](11105.sh) | Ensure SSH GSSAPIAuthentication is disabled | 5.1.9 | `linux.ssh.ssh_gssapi_auth_disabled` |
+| [11106](11106.sh) | Ensure SSH UsePAM is enabled | 5.1.22 | `linux.ssh.ssh_use_pam_enabled` |
+| [11107](11107.sh) | Ensure SSH LoginGraceTime is one minute or less | 5.1.13 | `linux.ssh.ssh_login_grace_time` |
+| [11108](11108.sh) | Ensure SSH ClientAliveInterval and ClientAliveCountMax are configured | 5.1.7 | `linux.ssh.ssh_client_alive_configured` |
+| [11109](11109.sh) | Ensure SSH MaxStartups is 10:30:60 or more restrictive | 5.1.18 | `linux.ssh.ssh_max_startups` |
+| [11110](11110.sh) | Ensure SSH MaxSessions is 10 or less | 5.1.17 | `linux.ssh.ssh_max_sessions` |
+| [11111](11111.sh) | Ensure an SSH warning banner is configured | 5.1.5 | `linux.ssh.ssh_banner_configured` |
+| [11112](11112.sh) | Ensure SSH does not offer weak ciphers | 5.1.6 | `linux.ssh.ssh_weak_ciphers_disabled` |
+| [11113](11113.sh) | Ensure SSH does not offer weak MACs | 5.1.15 | `linux.ssh.ssh_weak_macs_disabled` |
+| [11114](11114.sh) | Ensure SSH does not offer SHA-1 key exchange | 5.1.12 | `linux.ssh.ssh_weak_kex_disabled` |
+| [11115](11115.sh) | Ensure permissions on SSH host private keys are configured | 5.1.2 | `linux.ssh.ssh_host_private_key_perms` |
+| [11116](11116.sh) | Ensure root is the only UID 0 account | 5.4.2.1 | `linux.accounts.root_only_uid0` |
+| [11117](11117.sh) | Ensure accounts in /etc/passwd use shadowed passwords | 7.2.1 | `linux.accounts.shadowed_passwords` |
+| [11118](11118.sh) | Ensure no account has an empty password | 7.2.2 | `linux.accounts.no_empty_passwords` |
+| [11119](11119.sh) | Ensure no duplicate UIDs exist | 7.2.5 | `linux.accounts.no_duplicate_uids` |
+| [11120](11120.sh) | Ensure no duplicate GIDs exist | 7.2.6 | `linux.accounts.no_duplicate_gids` |
+| [11121](11121.sh) | Ensure no duplicate user names exist | 7.2.7 | `linux.accounts.no_duplicate_user_names` |
+| [11122](11122.sh) | Ensure no duplicate group names exist | 7.2.8 | `linux.accounts.no_duplicate_group_names` |
+| [11123](11123.sh) | Ensure all groups in /etc/passwd exist in /etc/group | 7.2.3 | `linux.accounts.groups_exist` |
+| [11124](11124.sh) | Ensure permissions on /etc/passwd are configured | 7.1.1 | `linux.files.passwd_perms` |
+| [11125](11125.sh) | Ensure permissions on /etc/passwd- are configured | 7.1.2 | `linux.files.passwd_backup_perms` |
+| [11126](11126.sh) | Ensure permissions on /etc/group are configured | 7.1.3 | `linux.files.group_perms` |
+| [11127](11127.sh) | Ensure permissions on /etc/group- are configured | 7.1.4 | `linux.files.group_backup_perms` |
+| [11128](11128.sh) | Ensure permissions on /etc/shadow are configured | 7.1.5 | `linux.files.shadow_perms` |
+| [11129](11129.sh) | Ensure permissions on /etc/shadow- are configured | 7.1.6 | `linux.files.shadow_backup_perms` |
+| [11130](11130.sh) | Ensure permissions on /etc/gshadow are configured | 7.1.7 | `linux.files.gshadow_perms` |
+| [11131](11131.sh) | Ensure permissions on /etc/gshadow- are configured | 7.1.8 | `linux.files.gshadow_backup_perms` |
+| [11132](11132.sh) | Ensure no files or directories without an owner and a group exist | 7.1.12 | `linux.files.no_unowned_files` |
+| [11133](11133.sh) | Ensure sudo is installed | 5.2.1 | `linux.sudo.sudo_installed` |
+| [11134](11134.sh) | Ensure sudo commands use a pseudo-terminal | 5.2.2 | `linux.sudo.sudo_use_pty` |
+| [11135](11135.sh) | Ensure sudo has a log file | 5.2.3 | `linux.sudo.sudo_logfile` |
+| [11136](11136.sh) | Ensure access to the su command is restricted to an empty group | 5.2.7 | `linux.sudo.su_restricted` |
 
 ### Inventory collectors (10)
 

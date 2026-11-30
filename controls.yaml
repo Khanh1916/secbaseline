@@ -402,6 +402,150 @@ controls:
     title: Ensure the inactive password lock (INACTIVE) is configured
     ids: {ubuntu: 1090, debian: 11090, redhat: 2091, rocky: 3091, centos: 5091, suse: 290, oraclelinux: 190}
     cis: {cis_rhel9: 5.4.1.5, cis_ubuntu2404: 5.4.1.5, cis_debian12: 5.4.1.5}
+  - key: linux.ssh.ssh_permit_empty_passwords_disabled
+    title: Ensure SSH PermitEmptyPasswords is disabled
+    ids: {ubuntu: 1101, debian: 11101, redhat: 2102, rocky: 3102, centos: 5102, suse: 301, oraclelinux: 6101}
+    cis: {cis_rhel9: 5.1.19, cis_ubuntu2404: 5.1.19, cis_debian12: 5.1.19}
+  - key: linux.ssh.ssh_ignore_rhosts_enabled
+    title: Ensure SSH IgnoreRhosts is enabled
+    ids: {ubuntu: 1102, debian: 11102, redhat: 2103, rocky: 3103, centos: 5103, suse: 302, oraclelinux: 6102}
+    cis: {cis_rhel9: 5.1.13, cis_ubuntu2404: 5.1.11, cis_debian12: 5.1.11}
+  - key: linux.ssh.ssh_hostbased_auth_disabled
+    title: Ensure SSH HostbasedAuthentication is disabled
+    ids: {ubuntu: 1103, debian: 11103, redhat: 2104, rocky: 3104, centos: 5104, suse: 303, oraclelinux: 6103}
+    cis: {cis_rhel9: 5.1.12, cis_ubuntu2404: 5.1.10, cis_debian12: 5.1.10}
+  - key: linux.ssh.ssh_permit_user_environment_disabled
+    title: Ensure SSH PermitUserEnvironment is disabled
+    ids: {ubuntu: 1104, debian: 11104, redhat: 2105, rocky: 3105, centos: 5105, suse: 304, oraclelinux: 6104}
+    cis: {cis_rhel9: 5.1.21, cis_ubuntu2404: 5.1.21, cis_debian12: 5.1.21}
+  - key: linux.ssh.ssh_gssapi_auth_disabled
+    title: Ensure SSH GSSAPIAuthentication is disabled
+    ids: {ubuntu: 1105, debian: 11105, redhat: 2106, rocky: 3106, centos: 5106, suse: 305, oraclelinux: 6105}
+    cis: {cis_rhel9: 5.1.11, cis_ubuntu2404: 5.1.9, cis_debian12: 5.1.9}
+  - key: linux.ssh.ssh_use_pam_enabled
+    title: Ensure SSH UsePAM is enabled
+    ids: {ubuntu: 1106, debian: 11106, redhat: 2107, rocky: 3107, centos: 5107, suse: 306, oraclelinux: 6106}
+    cis: {cis_rhel9: 5.1.22, cis_ubuntu2404: 5.1.22, cis_debian12: 5.1.22}
+  - key: linux.ssh.ssh_login_grace_time
+    title: Ensure SSH LoginGraceTime is one minute or less
+    ids: {ubuntu: 1107, debian: 11107, redhat: 2108, rocky: 3108, centos: 5108, suse: 307, oraclelinux: 6107}
+    cis: {cis_rhel9: 5.1.14, cis_ubuntu2404: 5.1.13, cis_debian12: 5.1.13}
+  - key: linux.ssh.ssh_client_alive_configured
+    title: Ensure SSH ClientAliveInterval and ClientAliveCountMax are configured
+    ids: {ubuntu: 1108, debian: 11108, redhat: 2109, rocky: 3109, centos: 5109, suse: 308, oraclelinux: 6108}
+    cis: {cis_rhel9: 5.1.9, cis_ubuntu2404: 5.1.7, cis_debian12: 5.1.7}
+  - key: linux.ssh.ssh_max_startups
+    title: Ensure SSH MaxStartups is 10:30:60 or more restrictive
+    ids: {ubuntu: 1109, debian: 11109, redhat: 2110, rocky: 3110, centos: 5110, suse: 309, oraclelinux: 6109}
+    cis: {cis_rhel9: 5.1.17, cis_ubuntu2404: 5.1.18, cis_debian12: 5.1.18}
+  - key: linux.ssh.ssh_max_sessions
+    title: Ensure SSH MaxSessions is 10 or less
+    ids: {ubuntu: 1110, debian: 11110, redhat: 2111, rocky: 3111, centos: 5111, suse: 310, oraclelinux: 6110}
+    cis: {cis_rhel9: 5.1.18, cis_ubuntu2404: 5.1.17, cis_debian12: 5.1.17}
+  - key: linux.ssh.ssh_banner_configured
+    title: Ensure an SSH warning banner is configured
+    ids: {ubuntu: 1111, debian: 11111, redhat: 2112, rocky: 3112, centos: 5112, suse: 311, oraclelinux: 6111}
+    cis: {cis_rhel9: 5.1.8, cis_ubuntu2404: 5.1.5, cis_debian12: 5.1.5}
+  - key: linux.ssh.ssh_weak_ciphers_disabled
+    title: Ensure SSH does not offer weak ciphers
+    ids: {ubuntu: 1112, debian: 11112, redhat: 2113, rocky: 3113, centos: 5113, suse: 312, oraclelinux: 6112}
+    cis: {cis_rhel9: 5.1.4, cis_ubuntu2404: 5.1.6, cis_debian12: 5.1.6}
+  - key: linux.ssh.ssh_weak_macs_disabled
+    title: Ensure SSH does not offer weak MACs
+    ids: {ubuntu: 1113, debian: 11113, redhat: 2114, rocky: 3114, centos: 5114, suse: 313, oraclelinux: 6113}
+    cis: {cis_rhel9: 5.1.6, cis_ubuntu2404: 5.1.15, cis_debian12: 5.1.15}
+  - key: linux.ssh.ssh_weak_kex_disabled
+    title: Ensure SSH does not offer SHA-1 key exchange
+    ids: {ubuntu: 1114, debian: 11114, redhat: 2115, rocky: 3115, centos: 5115, suse: 314, oraclelinux: 6114}
+    cis: {cis_rhel9: 5.1.5, cis_ubuntu2404: 5.1.12, cis_debian12: 5.1.12}
+  - key: linux.ssh.ssh_host_private_key_perms
+    title: Ensure permissions on SSH host private keys are configured
+    ids: {ubuntu: 1115, debian: 11115, redhat: 2116, rocky: 3116, centos: 5116, suse: 315, oraclelinux: 6115}
+    cis: {cis_rhel9: 5.1.2, cis_ubuntu2404: 5.1.2, cis_debian12: 5.1.2}
+  - key: linux.accounts.root_only_uid0
+    title: Ensure root is the only UID 0 account
+    ids: {ubuntu: 1116, debian: 11116, redhat: 2117, rocky: 3117, centos: 5117, suse: 316, oraclelinux: 6116}
+    cis: {cis_rhel9: 5.4.2.1, cis_ubuntu2404: 5.4.2.1, cis_debian12: 5.4.2.1}
+  - key: linux.accounts.shadowed_passwords
+    title: Ensure accounts in /etc/passwd use shadowed passwords
+    ids: {ubuntu: 1117, debian: 11117, redhat: 2118, rocky: 3118, centos: 5118, suse: 317, oraclelinux: 6117}
+    cis: {cis_rhel9: 7.2.1, cis_ubuntu2404: 7.2.1, cis_debian12: 7.2.1}
+  - key: linux.accounts.no_empty_passwords
+    title: Ensure no account has an empty password
+    ids: {ubuntu: 1118, debian: 11118, redhat: 2119, rocky: 3119, centos: 5119, suse: 318, oraclelinux: 6118}
+    cis: {cis_rhel9: 7.2.2, cis_ubuntu2404: 7.2.2, cis_debian12: 7.2.2}
+  - key: linux.accounts.no_duplicate_uids
+    title: Ensure no duplicate UIDs exist
+    ids: {ubuntu: 1119, debian: 11119, redhat: 2120, rocky: 3120, centos: 5120, suse: 319, oraclelinux: 6119}
+    cis: {cis_rhel9: 7.2.4, cis_ubuntu2404: 7.2.5, cis_debian12: 7.2.5}
+  - key: linux.accounts.no_duplicate_gids
+    title: Ensure no duplicate GIDs exist
+    ids: {ubuntu: 1120, debian: 11120, redhat: 2121, rocky: 3121, centos: 5121, suse: 320, oraclelinux: 6120}
+    cis: {cis_rhel9: 7.2.5, cis_ubuntu2404: 7.2.6, cis_debian12: 7.2.6}
+  - key: linux.accounts.no_duplicate_user_names
+    title: Ensure no duplicate user names exist
+    ids: {ubuntu: 1121, debian: 11121, redhat: 2122, rocky: 3122, centos: 5122, suse: 321, oraclelinux: 6121}
+    cis: {cis_rhel9: 7.2.6, cis_ubuntu2404: 7.2.7, cis_debian12: 7.2.7}
+  - key: linux.accounts.no_duplicate_group_names
+    title: Ensure no duplicate group names exist
+    ids: {ubuntu: 1122, debian: 11122, redhat: 2123, rocky: 3123, centos: 5123, suse: 322, oraclelinux: 6122}
+    cis: {cis_rhel9: 7.2.7, cis_ubuntu2404: 7.2.8, cis_debian12: 7.2.8}
+  - key: linux.accounts.groups_exist
+    title: Ensure all groups in /etc/passwd exist in /etc/group
+    ids: {ubuntu: 1123, debian: 11123, redhat: 2124, rocky: 3124, centos: 5124, suse: 323, oraclelinux: 6123}
+    cis: {cis_rhel9: 7.2.3, cis_ubuntu2404: 7.2.3, cis_debian12: 7.2.3}
+  - key: linux.files.passwd_perms
+    title: Ensure permissions on /etc/passwd are configured
+    ids: {ubuntu: 1124, debian: 11124, redhat: 2125, rocky: 3125, centos: 5125, suse: 324, oraclelinux: 6124}
+    cis: {cis_rhel9: 7.1.1, cis_ubuntu2404: 7.1.1, cis_debian12: 7.1.1}
+  - key: linux.files.passwd_backup_perms
+    title: Ensure permissions on /etc/passwd- are configured
+    ids: {ubuntu: 1125, debian: 11125, redhat: 2126, rocky: 3126, centos: 5126, suse: 325, oraclelinux: 6125}
+    cis: {cis_rhel9: 7.1.2, cis_ubuntu2404: 7.1.2, cis_debian12: 7.1.2}
+  - key: linux.files.group_perms
+    title: Ensure permissions on /etc/group are configured
+    ids: {ubuntu: 1126, debian: 11126, redhat: 2127, rocky: 3127, centos: 5127, suse: 326, oraclelinux: 6126}
+    cis: {cis_rhel9: 7.1.3, cis_ubuntu2404: 7.1.3, cis_debian12: 7.1.3}
+  - key: linux.files.group_backup_perms
+    title: Ensure permissions on /etc/group- are configured
+    ids: {ubuntu: 1127, debian: 11127, redhat: 2128, rocky: 3128, centos: 5128, suse: 327, oraclelinux: 6127}
+    cis: {cis_rhel9: 7.1.4, cis_ubuntu2404: 7.1.4, cis_debian12: 7.1.4}
+  - key: linux.files.shadow_perms
+    title: Ensure permissions on /etc/shadow are configured
+    ids: {ubuntu: 1128, debian: 11128, redhat: 2129, rocky: 3129, centos: 5129, suse: 328, oraclelinux: 6128}
+    cis: {cis_rhel9: 7.1.5, cis_ubuntu2404: 7.1.5, cis_debian12: 7.1.5}
+  - key: linux.files.shadow_backup_perms
+    title: Ensure permissions on /etc/shadow- are configured
+    ids: {ubuntu: 1129, debian: 11129, redhat: 2130, rocky: 3130, centos: 5130, suse: 329, oraclelinux: 6129}
+    cis: {cis_rhel9: 7.1.6, cis_ubuntu2404: 7.1.6, cis_debian12: 7.1.6}
+  - key: linux.files.gshadow_perms
+    title: Ensure permissions on /etc/gshadow are configured
+    ids: {ubuntu: 1130, debian: 11130, redhat: 2131, rocky: 3131, centos: 5131, suse: 330, oraclelinux: 6130}
+    cis: {cis_rhel9: 7.1.7, cis_ubuntu2404: 7.1.7, cis_debian12: 7.1.7}
+  - key: linux.files.gshadow_backup_perms
+    title: Ensure permissions on /etc/gshadow- are configured
+    ids: {ubuntu: 1131, debian: 11131, redhat: 2132, rocky: 3132, centos: 5132, suse: 331, oraclelinux: 6131}
+    cis: {cis_rhel9: 7.1.8, cis_ubuntu2404: 7.1.8, cis_debian12: 7.1.8}
+  - key: linux.files.no_unowned_files
+    title: Ensure no files or directories without an owner and a group exist
+    ids: {ubuntu: 1132, debian: 11132, redhat: 2133, rocky: 3133, centos: 5133, suse: 332, oraclelinux: 6132}
+    cis: {cis_rhel9: 7.1.12, cis_ubuntu2404: 7.1.12, cis_debian12: 7.1.12}
+  - key: linux.sudo.sudo_installed
+    title: Ensure sudo is installed
+    ids: {ubuntu: 1133, debian: 11133, redhat: 2134, rocky: 3134, centos: 5134, suse: 333, oraclelinux: 6133}
+    cis: {cis_rhel9: 5.2.1, cis_ubuntu2404: 5.2.1, cis_debian12: 5.2.1}
+  - key: linux.sudo.sudo_use_pty
+    title: Ensure sudo commands use a pseudo-terminal
+    ids: {ubuntu: 1134, debian: 11134, redhat: 2135, rocky: 3135, centos: 5135, suse: 334, oraclelinux: 6134}
+    cis: {cis_rhel9: 5.2.2, cis_ubuntu2404: 5.2.2, cis_debian12: 5.2.2}
+  - key: linux.sudo.sudo_logfile
+    title: Ensure sudo has a log file
+    ids: {ubuntu: 1135, debian: 11135, redhat: 2136, rocky: 3136, centos: 5136, suse: 335, oraclelinux: 6135}
+    cis: {cis_rhel9: 5.2.3, cis_ubuntu2404: 5.2.3, cis_debian12: 5.2.3}
+  - key: linux.sudo.su_restricted
+    title: Ensure access to the su command is restricted to an empty group
+    ids: {ubuntu: 1136, debian: 11136, redhat: 2137, rocky: 3137, centos: 5137, suse: 336, oraclelinux: 6136}
+    cis: {cis_rhel9: 5.2.7, cis_ubuntu2404: 5.2.7, cis_debian12: 5.2.7}
   - key: windows.password.min_length
     title: Ensure minimum password length is 8 or more characters
     ids: {windows: 4001}

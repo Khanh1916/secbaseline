@@ -2,8 +2,9 @@
 # Prepares a distribution image for the Linux cases (see linux_cases_test.go):
 # installs the tools every server has but minimal container images leave out
 # (on SUSE, findmnt comes with util-linux-systemd),
-# creates SSH host keys as the first start of sshd would, and keeps the package
-# metadata so that cases can install packages quickly.
+# creates SSH host keys and the privilege separation directory as the first
+# start of sshd would (sshd -T needs both), and keeps the package metadata so
+# that cases can install packages quickly.
 set -e
 if command -v apt-get >/dev/null; then
   export DEBIAN_FRONTEND=noninteractive
@@ -23,3 +24,4 @@ else
   exit 1
 fi
 ssh-keygen -A
+mkdir -p /run/sshd /var/empty/sshd

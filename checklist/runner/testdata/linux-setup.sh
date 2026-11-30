@@ -116,3 +116,15 @@ sshd_config_set() {
   mv /etc/ssh/sshd_config.new /etc/ssh/sshd_config
   chmod 600 /etc/ssh/sshd_config
 }
+
+# sshd_first puts the given lines at the top of /etc/ssh/sshd_config, before
+# its Include of sshd_config.d: sshd uses the first value of a keyword, so
+# these win over the distribution's defaults and drop-ins.
+sshd_first() {
+  {
+    printf '%s\n' "$@"
+    cat /etc/ssh/sshd_config 2>/dev/null || true
+  } >/etc/ssh/sshd_config.new
+  mv /etc/ssh/sshd_config.new /etc/ssh/sshd_config
+  chmod 600 /etc/ssh/sshd_config
+}

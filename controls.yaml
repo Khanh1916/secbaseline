@@ -719,6 +719,102 @@ controls:
     title: Ensure the machine inactivity limit is 900 seconds or less
     ids: {windows: 4054}
     cis: {cis_windows2022: 2.3.7.3}
+  - key: windows.network.smb_client_signing_required
+    title: Ensure the SMB client requires message signing
+    ids: {windows: 4055}
+    cis: {cis_windows2022: 2.3.8.1}
+  - key: windows.credentials.lm_hash_not_stored
+    title: Ensure LAN Manager hashes are not stored
+    ids: {windows: 4056}
+    cis: {cis_windows2022: 2.3.11.5}
+  - key: windows.network.null_session_shares_restricted
+    title: Ensure anonymous access to named pipes and shares is restricted
+    ids: {windows: 4057}
+    cis: {cis_windows2022: 2.3.10.10}
+  - key: windows.network.everyone_excludes_anonymous
+    title: Ensure Everyone permissions do not apply to anonymous users
+    ids: {windows: 4058}
+    cis: {cis_windows2022: 2.3.10.5}
+  - key: windows.network.insecure_guest_logons_disabled
+    title: Ensure insecure guest logons to SMB servers are disabled
+    ids: {windows: 4059}
+    cis: {cis_windows2022: 18.6.8.1}
+  - key: windows.network.smb1_client_disabled
+    title: Ensure the SMBv1 client driver is disabled
+    ids: {windows: 4060}
+    cis: {cis_windows2022: 18.4.2}
+  - key: windows.accounts.blank_password_console_only
+    title: Ensure accounts with blank passwords can log on only at the console
+    ids: {windows: 4061}
+    cis: {cis_windows2022: 2.3.1.2}
+  - key: windows.uac.secure_desktop
+    title: Ensure UAC prompts on the secure desktop
+    ids: {windows: 4062}
+    cis: {cis_windows2022: 2.3.17.7}
+  - key: windows.uac.standard_user_elevation_denied
+    title: Ensure UAC automatically denies elevation requests from standard users
+    ids: {windows: 4063}
+    cis: {cis_windows2022: 2.3.17.3}
+  - key: windows.uac.builtin_admin_approval_mode
+    title: Ensure Admin Approval Mode is on for the built-in Administrator
+    ids: {windows: 4064}
+    cis: {cis_windows2022: 2.3.17.1}
+  - key: windows.logging.process_command_line
+    title: Ensure process creation events include the command line
+    ids: {windows: 4065}
+    cis: {cis_windows2022: 18.9.3.1}
+  - key: windows.remote.rdp_always_prompt_password
+    title: Ensure Remote Desktop always prompts for a password
+    ids: {windows: 4066}
+    cis: {cis_windows2022: 18.10.57.3.9.1}
+  - key: windows.remote.rdp_password_saving_disabled
+    title: Ensure the Remote Desktop client cannot save passwords
+    ids: {windows: 4067}
+    cis: {cis_windows2022: 18.10.57.2.2}
+  - key: windows.remote.winrm_basic_auth_disabled
+    title: Ensure the WinRM service does not allow Basic authentication
+    ids: {windows: 4068}
+    cis: {cis_windows2022: 18.10.89.2.1}
+  - key: windows.password.max_age
+    title: Ensure maximum password age is 365 days or less, but not 0
+    ids: {windows: 4069}
+    cis: {cis_windows2022: 1.1.2}
+  - key: windows.password.min_age
+    title: Ensure minimum password age is 1 day or more
+    ids: {windows: 4070}
+    cis: {cis_windows2022: 1.1.3}
+  - key: windows.lockout.reset_counter
+    title: Ensure the account lockout counter resets after 15 minutes or more
+    ids: {windows: 4071}
+    cis: {cis_windows2022: 1.2.4}
+  - key: windows.audit.credential_validation
+    title: "Ensure 'Credential Validation' auditing includes Success and Failure"
+    ids: {windows: 4072}
+    cis: {cis_windows2022: 17.1.1}
+  - key: windows.audit.user_account_management
+    title: "Ensure 'User Account Management' auditing includes Success and Failure"
+    ids: {windows: 4073}
+    cis: {cis_windows2022: 17.2.6}
+  - key: windows.audit.logon
+    title: "Ensure 'Logon' auditing includes Success and Failure"
+    ids: {windows: 4074}
+    cis: {cis_windows2022: 17.5.4}
+  - key: windows.audit.group_membership
+    title: "Ensure 'Group Membership' auditing includes Success"
+    ids: {windows: 4075}
+    cis: {cis_windows2022: 17.5.2}
+  - key: windows.audit.security_state_change
+    title: "Ensure 'Security State Change' auditing includes Success"
+    ids: {windows: 4076}
+    cis: {cis_windows2022: 17.9.3}
+  - key: windows.audit.security_system_extension
+    title: "Ensure 'Security System Extension' auditing includes Success"
+    ids: {windows: 4077}
+    cis: {cis_windows2022: 17.9.4}
+  - key: windows.audit.system_integrity
+    title: "Ensure 'System Integrity' auditing includes Success and Failure"
+    ids: {windows: 4078}
+    cis: {cis_windows2022: 17.9.5}
   - key: network.hostname
     title: Ensure a non-default hostname is configured
     ids: {iosxe: 7001, junos: 8001, iosxr: 9001, nxos: 10001}

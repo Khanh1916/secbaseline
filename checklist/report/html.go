@@ -39,6 +39,7 @@ var page = template.Must(template.New("report").Funcs(template.FuncMap{
 	},
 	"upper": strings.ToUpper,
 	"label": statusLabel,
+	"join":  strings.Join,
 }).Parse(pageSource))
 
 // statusLabel is the text of a status pill.

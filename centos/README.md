@@ -31,99 +31,101 @@ sudo bash centos/5001.sh; echo "exit=$?"
 
 ### Controls (91)
 
-| ID | Control | Key |
-|---:|---|---|
-| [5001](5001.sh) | Ensure the cramfs kernel module is disabled | `linux.filesystem.cramfs_disabled` |
-| [5002](5002.sh) | Ensure the squashfs kernel module is disabled | `linux.filesystem.squashfs_disabled` |
-| [5003](5003.sh) | Ensure the udf kernel module is disabled | `linux.filesystem.udf_disabled` |
-| [5004](5004.sh) | Ensure /tmp is a separate partition | `linux.filesystem.tmp_partition` |
-| [5005](5005.sh) | Ensure nodev option is set on /tmp | `linux.filesystem.tmp_nodev` |
-| [5006](5006.sh) | Ensure nosuid option is set on /tmp | `linux.filesystem.tmp_nosuid` |
-| [5007](5007.sh) | Ensure noexec option is set on /tmp | `linux.filesystem.tmp_noexec` |
-| [5008](5008.sh) | Ensure /dev/shm is a separate partition | `linux.filesystem.dev_shm_partition` |
-| [5009](5009.sh) | Ensure nodev option is set on /dev/shm | `linux.filesystem.dev_shm_nodev` |
-| [5010](5010.sh) | Ensure nosuid option is set on /dev/shm | `linux.filesystem.dev_shm_nosuid` |
-| [5011](5011.sh) | Ensure noexec option is set on /dev/shm | `linux.filesystem.dev_shm_noexec` |
-| [5012](5012.sh) | Ensure /var is a separate partition | `linux.filesystem.var_partition` |
-| [5013](5013.sh) | Ensure /var/tmp is a separate partition or bound to /tmp | `linux.filesystem.var_tmp_partition` |
-| [5014](5014.sh) | Ensure /var/log is a separate partition | `linux.filesystem.var_log_partition` |
-| [5015](5015.sh) | Ensure /var/log/audit is a separate partition | `linux.filesystem.var_log_audit_partition` |
-| [5016](5016.sh) | Ensure /home is a separate partition | `linux.filesystem.home_partition` |
-| [5017](5017.sh) | Ensure nodev option is set on /home | `linux.filesystem.home_nodev` |
-| [5018](5018.sh) | Ensure sticky bit is set on all world-writable directories | `linux.filesystem.sticky_bit` |
-| [5019](5019.sh) | Ensure AIDE is installed | `linux.integrity.aide_installed` |
-| [5020](5020.sh) | Ensure core dumps are restricted | `linux.hardening.core_dumps_restricted` |
-| [5021](5021.sh) | Ensure address space layout randomization (ASLR) is enabled | `linux.hardening.aslr_enabled` |
-| [5022](5022.sh) | Ensure prelink is not installed | `linux.hardening.prelink_removed` |
-| [5023](5023.sh) | Ensure SELinux is installed | `linux.mac.selinux_installed` |
-| [5024](5024.sh) | Ensure SELinux is not disabled | `linux.mac.selinux_not_disabled` |
-| [5025](5025.sh) | Ensure SELinux mode is enforcing or permissive | `linux.mac.selinux_mode` |
-| [5026](5026.sh) | Ensure SELinux mode is enforcing | `linux.mac.selinux_enforcing` |
-| [5027](5027.sh) | Ensure SETroubleshoot is not installed | `linux.mac.setroubleshoot_removed` |
-| [5028](5028.sh) | Ensure the MCS Translation Service (mcstrans) is not installed | `linux.mac.mcstrans_removed` |
-| [5029](5029.sh) | Ensure a login warning banner is configured | `linux.banner.login_banner` |
-| [5030](5030.sh) | Ensure the login banner does not disclose OS information | `linux.banner.banner_no_os_info` |
-| [5031](5031.sh) | Ensure the system clock is synchronized | `linux.time.clock_synchronized` |
-| [5032](5032.sh) | Ensure chrony is enabled | `linux.time.chrony_enabled` |
-| [5033](5033.sh) | Ensure ntp is enabled | `linux.time.ntp_enabled` |
-| [5034](5034.sh) | Ensure xinetd is not installed | `linux.services.xinetd_removed` |
-| [5035](5035.sh) | Ensure the X Window System is not installed | `linux.services.xorg_removed` |
-| [5036](5036.sh) | Ensure the Avahi server is not enabled | `linux.services.avahi_disabled` |
-| [5037](5037.sh) | Ensure CUPS is not enabled | `linux.services.cups_disabled` |
-| [5038](5038.sh) | Ensure a DHCP server is not installed | `linux.services.dhcp_server_removed` |
-| [5039](5039.sh) | Ensure an LDAP server is not installed | `linux.services.ldap_server_removed` |
-| [5040](5040.sh) | Ensure a DNS server is not installed | `linux.services.dns_server_removed` |
-| [5041](5041.sh) | Ensure an FTP server is not installed | `linux.services.ftp_server_removed` |
-| [5042](5042.sh) | Ensure an HTTP server is not installed | `linux.services.http_server_removed` |
-| [5043](5043.sh) | Ensure an IMAP/POP3 server is not installed | `linux.services.imap_pop3_removed` |
-| [5044](5044.sh) | Ensure Samba is not installed | `linux.services.samba_removed` |
-| [5045](5045.sh) | Ensure an HTTP proxy server is not installed | `linux.services.http_proxy_removed` |
-| [5046](5046.sh) | Ensure the NIS server is not installed | `linux.services.nis_server_removed` |
-| [5047](5047.sh) | Ensure the telnet server is not installed | `linux.services.telnet_server_removed` |
-| [5048](5048.sh) | Ensure the mail transfer agent is configured for local-only mode | `linux.services.mta_local_only` |
-| [5049](5049.sh) | Ensure the NFS server is not enabled | `linux.services.nfs_disabled` |
-| [5050](5050.sh) | Ensure the NIS client is not installed | `linux.clients.nis_client_removed` |
-| [5051](5051.sh) | Ensure the rsh client is not installed | `linux.clients.rsh_removed` |
-| [5052](5052.sh) | Ensure the talk client is not installed | `linux.clients.talk_removed` |
-| [5053](5053.sh) | Ensure the LDAP client is not installed | `linux.clients.ldap_client_removed` |
-| [5054](5054.sh) | Ensure IP forwarding is disabled | `linux.network.ip_forward_disabled` |
-| [5055](5055.sh) | Ensure packet redirect sending is disabled | `linux.network.send_redirects_disabled` |
-| [5056](5056.sh) | Ensure source routed packets are not accepted | `linux.network.source_route_rejected` |
-| [5057](5057.sh) | Ensure ICMP redirects are not accepted | `linux.network.icmp_redirects_rejected` |
-| [5058](5058.sh) | Ensure secure ICMP redirects are not accepted | `linux.network.secure_redirects_rejected` |
-| [5059](5059.sh) | Ensure suspicious (martian) packets are logged | `linux.network.log_martians` |
-| [5060](5060.sh) | Ensure broadcast ICMP requests are ignored | `linux.network.ignore_broadcast_icmp` |
-| [5061](5061.sh) | Ensure bogus ICMP responses are ignored | `linux.network.ignore_bogus_icmp` |
-| [5062](5062.sh) | Ensure reverse path filtering is enabled | `linux.network.rp_filter` |
-| [5063](5063.sh) | Ensure TCP SYN cookies are enabled | `linux.network.tcp_syncookies` |
-| [5064](5064.sh) | Ensure TCP Wrappers is installed | `linux.tcp_wrappers.tcp_wrappers_installed` |
-| [5065](5065.sh) | Ensure /etc/hosts.allow is configured | `linux.tcp_wrappers.hosts_allow_configured` |
-| [5066](5066.sh) | Ensure permissions on /etc/hosts.allow are configured | `linux.tcp_wrappers.hosts_allow_perms` |
-| [5067](5067.sh) | Ensure /etc/hosts.deny denies all by default | `linux.tcp_wrappers.hosts_deny_configured` |
-| [5068](5068.sh) | Ensure permissions on /etc/hosts.deny are configured | `linux.tcp_wrappers.hosts_deny_perms` |
-| [5069](5069.sh) | Ensure a host firewall is enabled | `linux.firewall.firewall_enabled` |
-| [5070](5070.sh) | Ensure firewall rules are configured | `linux.firewall.firewall_rules` |
-| [5071](5071.sh) | Ensure permissions on /etc/ssh/sshd_config are configured | `linux.ssh.sshd_config_perms` |
-| [5072](5072.sh) | Ensure SSH Protocol is set to 2 | `linux.ssh.ssh_protocol_2` |
-| [5073](5073.sh) | Ensure SSH LogLevel is INFO or VERBOSE | `linux.ssh.ssh_loglevel` |
-| [5074](5074.sh) | Ensure SSH X11 forwarding is disabled | `linux.ssh.ssh_x11_forwarding_disabled` |
-| [5075](5075.sh) | Ensure SSH MaxAuthTries is set to 4 or less | `linux.ssh.ssh_max_auth_tries` |
-| [5076](5076.sh) | Ensure SSH root login is disabled | `linux.ssh.ssh_root_login_disabled` |
-| [5077](5077.sh) | Ensure rsyslog is installed and enabled | `linux.logging.rsyslog_enabled` |
-| [5078](5078.sh) | Ensure permissions on log files are configured | `linux.logging.log_file_perms` |
-| [5079](5079.sh) | Ensure audit rules are configured | `linux.audit.audit_rules` |
-| [5080](5080.sh) | Ensure auditd is installed | `linux.audit.auditd_installed` |
-| [5081](5081.sh) | Ensure the auditd service is enabled and running | `linux.audit.auditd_enabled` |
-| [5082](5082.sh) | Ensure an account lockout PAM module is configured | `linux.auth.lockout_module` |
-| [5083](5083.sh) | Ensure password quality requirements are configured | `linux.auth.pwquality` |
-| [5084](5084.sh) | Ensure lockout after failed password attempts is configured | `linux.auth.lockout_deny` |
-| [5085](5085.sh) | Ensure password reuse is limited | `linux.auth.password_reuse` |
-| [5086](5086.sh) | Ensure the password hashing algorithm is SHA-512 or yescrypt | `linux.auth.password_hash_sha512` |
-| [5087](5087.sh) | Ensure password expiration is 90 days or less | `linux.auth.pass_max_days` |
-| [5088](5088.sh) | Ensure user password expiration is set | `linux.auth.password_expiry_set` |
-| [5089](5089.sh) | Ensure minimum days between password changes is 1 or more | `linux.auth.pass_min_days` |
-| [5090](5090.sh) | Ensure password expiration warning is 7 days or more | `linux.auth.pass_warn_age` |
-| [5091](5091.sh) | Ensure the inactive password lock (INACTIVE) is configured | `linux.auth.inactive_lock` |
+CIS: recommendation numbers in the CIS Red Hat Enterprise Linux 9 Benchmark v2.0.0.
+
+| ID | Control | CIS | Key |
+|---:|---|---|---|
+| [5001](5001.sh) | Ensure the cramfs kernel module is disabled | 1.1.1.1 | `linux.filesystem.cramfs_disabled` |
+| [5002](5002.sh) | Ensure the squashfs kernel module is disabled | 1.1.1.6 | `linux.filesystem.squashfs_disabled` |
+| [5003](5003.sh) | Ensure the udf kernel module is disabled | 1.1.1.7 | `linux.filesystem.udf_disabled` |
+| [5004](5004.sh) | Ensure /tmp is a separate partition | 1.1.2.1.1 | `linux.filesystem.tmp_partition` |
+| [5005](5005.sh) | Ensure nodev option is set on /tmp | 1.1.2.1.2 | `linux.filesystem.tmp_nodev` |
+| [5006](5006.sh) | Ensure nosuid option is set on /tmp | 1.1.2.1.3 | `linux.filesystem.tmp_nosuid` |
+| [5007](5007.sh) | Ensure noexec option is set on /tmp | 1.1.2.1.4 | `linux.filesystem.tmp_noexec` |
+| [5008](5008.sh) | Ensure /dev/shm is a separate partition | 1.1.2.2.1 | `linux.filesystem.dev_shm_partition` |
+| [5009](5009.sh) | Ensure nodev option is set on /dev/shm | 1.1.2.2.2 | `linux.filesystem.dev_shm_nodev` |
+| [5010](5010.sh) | Ensure nosuid option is set on /dev/shm | 1.1.2.2.3 | `linux.filesystem.dev_shm_nosuid` |
+| [5011](5011.sh) | Ensure noexec option is set on /dev/shm | 1.1.2.2.4 | `linux.filesystem.dev_shm_noexec` |
+| [5012](5012.sh) | Ensure /var is a separate partition | 1.1.2.4.1 | `linux.filesystem.var_partition` |
+| [5013](5013.sh) | Ensure /var/tmp is a separate partition or bound to /tmp | 1.1.2.5.1 | `linux.filesystem.var_tmp_partition` |
+| [5014](5014.sh) | Ensure /var/log is a separate partition | 1.1.2.6.1 | `linux.filesystem.var_log_partition` |
+| [5015](5015.sh) | Ensure /var/log/audit is a separate partition | 1.1.2.7.1 | `linux.filesystem.var_log_audit_partition` |
+| [5016](5016.sh) | Ensure /home is a separate partition | 1.1.2.3.1 | `linux.filesystem.home_partition` |
+| [5017](5017.sh) | Ensure nodev option is set on /home | 1.1.2.3.2 | `linux.filesystem.home_nodev` |
+| [5018](5018.sh) | Ensure sticky bit is set on all world-writable directories | 7.1.11 | `linux.filesystem.sticky_bit` |
+| [5019](5019.sh) | Ensure AIDE is installed | 6.1.1 | `linux.integrity.aide_installed` |
+| [5020](5020.sh) | Ensure core dumps are restricted |  | `linux.hardening.core_dumps_restricted` |
+| [5021](5021.sh) | Ensure address space layout randomization (ASLR) is enabled | 1.5.1 | `linux.hardening.aslr_enabled` |
+| [5022](5022.sh) | Ensure prelink is not installed |  | `linux.hardening.prelink_removed` |
+| [5023](5023.sh) | Ensure SELinux is installed | 1.3.1.1 | `linux.mac.selinux_installed` |
+| [5024](5024.sh) | Ensure SELinux is not disabled | 1.3.1.4 | `linux.mac.selinux_not_disabled` |
+| [5025](5025.sh) | Ensure SELinux mode is enforcing or permissive | 1.3.1.4 | `linux.mac.selinux_mode` |
+| [5026](5026.sh) | Ensure SELinux mode is enforcing | 1.3.1.5 | `linux.mac.selinux_enforcing` |
+| [5027](5027.sh) | Ensure SETroubleshoot is not installed | 1.3.1.8 | `linux.mac.setroubleshoot_removed` |
+| [5028](5028.sh) | Ensure the MCS Translation Service (mcstrans) is not installed | 1.3.1.7 | `linux.mac.mcstrans_removed` |
+| [5029](5029.sh) | Ensure a login warning banner is configured | 1.7.2 | `linux.banner.login_banner` |
+| [5030](5030.sh) | Ensure the login banner does not disclose OS information | 1.7.1, 1.7.2, 1.7.3 | `linux.banner.banner_no_os_info` |
+| [5031](5031.sh) | Ensure the system clock is synchronized |  | `linux.time.clock_synchronized` |
+| [5032](5032.sh) | Ensure chrony is enabled | 2.3.1 | `linux.time.chrony_enabled` |
+| [5033](5033.sh) | Ensure ntp is enabled |  | `linux.time.ntp_enabled` |
+| [5034](5034.sh) | Ensure xinetd is not installed | 2.1.19 | `linux.services.xinetd_removed` |
+| [5035](5035.sh) | Ensure the X Window System is not installed | 2.1.20 | `linux.services.xorg_removed` |
+| [5036](5036.sh) | Ensure the Avahi server is not enabled | 2.1.2 | `linux.services.avahi_disabled` |
+| [5037](5037.sh) | Ensure CUPS is not enabled | 2.1.11 | `linux.services.cups_disabled` |
+| [5038](5038.sh) | Ensure a DHCP server is not installed | 2.1.3 | `linux.services.dhcp_server_removed` |
+| [5039](5039.sh) | Ensure an LDAP server is not installed |  | `linux.services.ldap_server_removed` |
+| [5040](5040.sh) | Ensure a DNS server is not installed | 2.1.4 | `linux.services.dns_server_removed` |
+| [5041](5041.sh) | Ensure an FTP server is not installed | 2.1.7 | `linux.services.ftp_server_removed` |
+| [5042](5042.sh) | Ensure an HTTP server is not installed | 2.1.18 | `linux.services.http_server_removed` |
+| [5043](5043.sh) | Ensure an IMAP/POP3 server is not installed | 2.1.8 | `linux.services.imap_pop3_removed` |
+| [5044](5044.sh) | Ensure Samba is not installed | 2.1.6 | `linux.services.samba_removed` |
+| [5045](5045.sh) | Ensure an HTTP proxy server is not installed | 2.1.17 | `linux.services.http_proxy_removed` |
+| [5046](5046.sh) | Ensure the NIS server is not installed | 2.1.10 | `linux.services.nis_server_removed` |
+| [5047](5047.sh) | Ensure the telnet server is not installed | 2.1.15 | `linux.services.telnet_server_removed` |
+| [5048](5048.sh) | Ensure the mail transfer agent is configured for local-only mode | 2.1.21 | `linux.services.mta_local_only` |
+| [5049](5049.sh) | Ensure the NFS server is not enabled | 2.1.9 | `linux.services.nfs_disabled` |
+| [5050](5050.sh) | Ensure the NIS client is not installed | 2.2.3 | `linux.clients.nis_client_removed` |
+| [5051](5051.sh) | Ensure the rsh client is not installed |  | `linux.clients.rsh_removed` |
+| [5052](5052.sh) | Ensure the talk client is not installed |  | `linux.clients.talk_removed` |
+| [5053](5053.sh) | Ensure the LDAP client is not installed | 2.2.2 | `linux.clients.ldap_client_removed` |
+| [5054](5054.sh) | Ensure IP forwarding is disabled | 3.3.1 | `linux.network.ip_forward_disabled` |
+| [5055](5055.sh) | Ensure packet redirect sending is disabled | 3.3.2 | `linux.network.send_redirects_disabled` |
+| [5056](5056.sh) | Ensure source routed packets are not accepted | 3.3.8 | `linux.network.source_route_rejected` |
+| [5057](5057.sh) | Ensure ICMP redirects are not accepted | 3.3.5 | `linux.network.icmp_redirects_rejected` |
+| [5058](5058.sh) | Ensure secure ICMP redirects are not accepted | 3.3.6 | `linux.network.secure_redirects_rejected` |
+| [5059](5059.sh) | Ensure suspicious (martian) packets are logged | 3.3.9 | `linux.network.log_martians` |
+| [5060](5060.sh) | Ensure broadcast ICMP requests are ignored | 3.3.4 | `linux.network.ignore_broadcast_icmp` |
+| [5061](5061.sh) | Ensure bogus ICMP responses are ignored | 3.3.3 | `linux.network.ignore_bogus_icmp` |
+| [5062](5062.sh) | Ensure reverse path filtering is enabled | 3.3.7 | `linux.network.rp_filter` |
+| [5063](5063.sh) | Ensure TCP SYN cookies are enabled | 3.3.10 | `linux.network.tcp_syncookies` |
+| [5064](5064.sh) | Ensure TCP Wrappers is installed |  | `linux.tcp_wrappers.tcp_wrappers_installed` |
+| [5065](5065.sh) | Ensure /etc/hosts.allow is configured |  | `linux.tcp_wrappers.hosts_allow_configured` |
+| [5066](5066.sh) | Ensure permissions on /etc/hosts.allow are configured |  | `linux.tcp_wrappers.hosts_allow_perms` |
+| [5067](5067.sh) | Ensure /etc/hosts.deny denies all by default |  | `linux.tcp_wrappers.hosts_deny_configured` |
+| [5068](5068.sh) | Ensure permissions on /etc/hosts.deny are configured |  | `linux.tcp_wrappers.hosts_deny_perms` |
+| [5069](5069.sh) | Ensure a host firewall is enabled | 4.1.2 | `linux.firewall.firewall_enabled` |
+| [5070](5070.sh) | Ensure firewall rules are configured |  | `linux.firewall.firewall_rules` |
+| [5071](5071.sh) | Ensure permissions on /etc/ssh/sshd_config are configured | 5.1.1 | `linux.ssh.sshd_config_perms` |
+| [5072](5072.sh) | Ensure SSH Protocol is set to 2 |  | `linux.ssh.ssh_protocol_2` |
+| [5073](5073.sh) | Ensure SSH LogLevel is INFO or VERBOSE | 5.1.15 | `linux.ssh.ssh_loglevel` |
+| [5074](5074.sh) | Ensure SSH X11 forwarding is disabled | 5.1.10 | `linux.ssh.ssh_x11_forwarding_disabled` |
+| [5075](5075.sh) | Ensure SSH MaxAuthTries is set to 4 or less | 5.1.16 | `linux.ssh.ssh_max_auth_tries` |
+| [5076](5076.sh) | Ensure SSH root login is disabled | 5.1.20 | `linux.ssh.ssh_root_login_disabled` |
+| [5077](5077.sh) | Ensure rsyslog is installed and enabled | 6.2.3.1, 6.2.3.2 | `linux.logging.rsyslog_enabled` |
+| [5078](5078.sh) | Ensure permissions on log files are configured | 6.2.4.1 | `linux.logging.log_file_perms` |
+| [5079](5079.sh) | Ensure audit rules are configured |  | `linux.audit.audit_rules` |
+| [5080](5080.sh) | Ensure auditd is installed | 6.3.1.1 | `linux.audit.auditd_installed` |
+| [5081](5081.sh) | Ensure the auditd service is enabled and running | 6.3.1.4 | `linux.audit.auditd_enabled` |
+| [5082](5082.sh) | Ensure an account lockout PAM module is configured | 5.3.2.2 | `linux.auth.lockout_module` |
+| [5083](5083.sh) | Ensure password quality requirements are configured | 5.3.3.2.2, 5.3.3.2.3 | `linux.auth.pwquality` |
+| [5084](5084.sh) | Ensure lockout after failed password attempts is configured | 5.3.3.1.1 | `linux.auth.lockout_deny` |
+| [5085](5085.sh) | Ensure password reuse is limited | 5.3.3.3.1 | `linux.auth.password_reuse` |
+| [5086](5086.sh) | Ensure the password hashing algorithm is SHA-512 or yescrypt | 5.3.3.4.3, 5.4.1.4 | `linux.auth.password_hash_sha512` |
+| [5087](5087.sh) | Ensure password expiration is 90 days or less | 5.4.1.1 | `linux.auth.pass_max_days` |
+| [5088](5088.sh) | Ensure user password expiration is set | 5.4.1.1 | `linux.auth.password_expiry_set` |
+| [5089](5089.sh) | Ensure minimum days between password changes is 1 or more | 5.4.1.2 | `linux.auth.pass_min_days` |
+| [5090](5090.sh) | Ensure password expiration warning is 7 days or more | 5.4.1.3 | `linux.auth.pass_warn_age` |
+| [5091](5091.sh) | Ensure the inactive password lock (INACTIVE) is configured | 5.4.1.5 | `linux.auth.inactive_lock` |
 
 ### Inventory collectors (10)
 

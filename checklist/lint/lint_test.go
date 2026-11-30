@@ -34,9 +34,12 @@ func TestDetectsContractViolations(t *testing.T) {
 platforms:
   ubuntu: {kind: linux, name: Ubuntu}
   iosxe: {kind: network, name: Cisco IOS XE}
+benchmarks:
+  cis_ubuntu: {title: CIS Ubuntu, platforms: [ubuntu]}
+  cis_ubuntu_again: {title: CIS Ubuntu again, platforms: [ubuntu, hpux]}
 controls:
-  - {key: linux.a.good, title: Good, ids: {ubuntu: 1}}
-  - {key: linux.a.bad, title: Bad, ids: {ubuntu: 2}}
+  - {key: linux.a.good, title: Good, ids: {ubuntu: 1}, cis: {cis_ubuntu: [1.1.1, 5.1.20]}}
+  - {key: linux.a.bad, title: Bad, ids: {ubuntu: 2}, cis: {cis_unknown: 1.1, cis_ubuntu: L1}}
   - {key: linux.a.missing, title: Missing, ids: {ubuntu: 3}}
   - {key: network.n, title: Net, ids: {iosxe: 7}}
   - {key: network.m, title: Net2, ids: {iosxe: 8}}
@@ -63,6 +66,10 @@ controls:
 	}
 	joined := strings.Join(got, "\n")
 	for _, want := range []string{
+		`benchmark cis_ubuntu_again: unknown platform "hpux"`,
+		"platform ubuntu cites two benchmarks: cis_ubuntu and cis_ubuntu_again",
+		`linux.a.bad: cis: unknown benchmark "cis_unknown"`,
+		`linux.a.bad: cis: "L1" is not a recommendation number like 5.1.20`,
 		"ubuntu/2.sh:1: first line must be a shebang",
 		"ubuntu/2.sh:3: output must start with PASS:, FAIL:, NA: or INFO:",
 		"ubuntu/5.sh:2: NA: line followed by exit 1",

@@ -28,196 +28,276 @@ platforms:
   iosxr: {kind: network, name: Cisco IOS XR}
   nxos: {kind: network, name: Cisco NX-OS}
 
+# Benchmarks that controls cite in their cis: references, with the platforms whose
+# reports cite each one. The recommendation numbers come from public mappings:
+# ComplianceAsCode (controls/cis_*.yml) for Linux and the HardeningKitty CIS finding
+# lists for Windows. Rocky Linux, CentOS and Oracle Linux cite the RHEL 9 benchmark.
+# SUSE and the network platforms cite none: no public mapping of a current benchmark.
+benchmarks:
+  cis_rhel9:
+    title: CIS Red Hat Enterprise Linux 9 Benchmark v2.0.0
+    platforms: [redhat, rocky, centos, oraclelinux]
+  cis_ubuntu2404:
+    title: CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0
+    platforms: [ubuntu]
+  cis_debian12:
+    title: CIS Debian Linux 12 Benchmark v1.1.0
+    platforms: [debian]
+  cis_windows2022:
+    title: CIS Microsoft Windows Server 2022 Benchmark v4.0.0
+    platforms: [windows]
+
 controls:
   - key: linux.filesystem.cramfs_disabled
     title: Ensure the cramfs kernel module is disabled
     ids: {ubuntu: 1001, debian: 11001, redhat: 2001, rocky: 3001, centos: 5001, suse: 200, oraclelinux: 100}
+    cis: {cis_rhel9: 1.1.1.1, cis_ubuntu2404: 1.1.1.1, cis_debian12: 1.1.1.1}
   - key: linux.filesystem.squashfs_disabled
     title: Ensure the squashfs kernel module is disabled
     ids: {ubuntu: 1002, debian: 11002, redhat: 2002, rocky: 3002, centos: 5002, suse: 201, oraclelinux: 101}
+    cis: {cis_rhel9: 1.1.1.6, cis_ubuntu2404: 1.1.1.7, cis_debian12: 1.1.1.7}
   - key: linux.filesystem.udf_disabled
     title: Ensure the udf kernel module is disabled
     ids: {ubuntu: 1003, debian: 11003, redhat: 2003, rocky: 3003, centos: 5003, suse: 202, oraclelinux: 102}
+    cis: {cis_rhel9: 1.1.1.7, cis_ubuntu2404: 1.1.1.8, cis_debian12: 1.1.1.8}
   - key: linux.filesystem.tmp_partition
     title: Ensure /tmp is a separate partition
     ids: {ubuntu: 1004, debian: 11004, redhat: 2004, rocky: 3004, centos: 5004, suse: 203, oraclelinux: 103}
+    cis: {cis_rhel9: 1.1.2.1.1, cis_ubuntu2404: 1.1.2.1.1, cis_debian12: 1.1.2.1.1}
   - key: linux.filesystem.tmp_nodev
     title: Ensure nodev option is set on /tmp
     ids: {ubuntu: 1005, debian: 11005, redhat: 2005, rocky: 3005, centos: 5005, suse: 204, oraclelinux: 104}
+    cis: {cis_rhel9: 1.1.2.1.2, cis_ubuntu2404: 1.1.2.1.2, cis_debian12: 1.1.2.1.2}
   - key: linux.filesystem.tmp_nosuid
     title: Ensure nosuid option is set on /tmp
     ids: {ubuntu: 1006, debian: 11006, redhat: 2006, rocky: 3006, centos: 5006, suse: 205, oraclelinux: 105}
+    cis: {cis_rhel9: 1.1.2.1.3, cis_ubuntu2404: 1.1.2.1.3, cis_debian12: 1.1.2.1.3}
   - key: linux.filesystem.tmp_noexec
     title: Ensure noexec option is set on /tmp
     ids: {ubuntu: 1007, debian: 11007, redhat: 2007, rocky: 3007, centos: 5007, suse: 206, oraclelinux: 106}
+    cis: {cis_rhel9: 1.1.2.1.4, cis_ubuntu2404: 1.1.2.1.4, cis_debian12: 1.1.2.1.4}
   - key: linux.filesystem.dev_shm_partition
     title: Ensure /dev/shm is a separate partition
     ids: {ubuntu: 1008, debian: 11008, redhat: 2008, rocky: 3008, centos: 5008, suse: 207, oraclelinux: 107}
+    cis: {cis_rhel9: 1.1.2.2.1, cis_ubuntu2404: 1.1.2.2.1, cis_debian12: 1.1.2.2.1}
   - key: linux.filesystem.dev_shm_nodev
     title: Ensure nodev option is set on /dev/shm
     ids: {ubuntu: 1009, debian: 11009, redhat: 2009, rocky: 3009, centos: 5009, suse: 208, oraclelinux: 108}
+    cis: {cis_rhel9: 1.1.2.2.2, cis_ubuntu2404: 1.1.2.2.2, cis_debian12: 1.1.2.2.2}
   - key: linux.filesystem.dev_shm_nosuid
     title: Ensure nosuid option is set on /dev/shm
     ids: {ubuntu: 1010, debian: 11010, redhat: 2010, rocky: 3010, centos: 5010, suse: 209, oraclelinux: 109}
+    cis: {cis_rhel9: 1.1.2.2.3, cis_ubuntu2404: 1.1.2.2.3, cis_debian12: 1.1.2.2.3}
   - key: linux.filesystem.dev_shm_noexec
     title: Ensure noexec option is set on /dev/shm
     ids: {ubuntu: 1011, debian: 11011, redhat: 2011, rocky: 3011, centos: 5011, suse: 210, oraclelinux: 110}
+    cis: {cis_rhel9: 1.1.2.2.4, cis_ubuntu2404: 1.1.2.2.4, cis_debian12: 1.1.2.2.4}
   - key: linux.filesystem.var_partition
     title: Ensure /var is a separate partition
     ids: {ubuntu: 1012, debian: 11012, redhat: 2012, rocky: 3012, centos: 5012, suse: 211, oraclelinux: 111}
+    cis: {cis_rhel9: 1.1.2.4.1, cis_ubuntu2404: 1.1.2.4.1, cis_debian12: 1.1.2.4.1}
   - key: linux.filesystem.var_tmp_partition
     title: Ensure /var/tmp is a separate partition or bound to /tmp
     ids: {ubuntu: 1013, debian: 11013, redhat: 2013, rocky: 3013, centos: 5013, suse: 212, oraclelinux: 112}
+    cis: {cis_rhel9: 1.1.2.5.1, cis_ubuntu2404: 1.1.2.5.1, cis_debian12: 1.1.2.5.1}
   - key: linux.filesystem.var_log_partition
     title: Ensure /var/log is a separate partition
     ids: {ubuntu: 1014, debian: 11014, redhat: 2014, rocky: 3014, centos: 5014, suse: 213, oraclelinux: 113}
+    cis: {cis_rhel9: 1.1.2.6.1, cis_ubuntu2404: 1.1.2.6.1, cis_debian12: 1.1.2.6.1}
   - key: linux.filesystem.var_log_audit_partition
     title: Ensure /var/log/audit is a separate partition
     ids: {ubuntu: 1015, debian: 11015, redhat: 2015, rocky: 3015, centos: 5015, suse: 214, oraclelinux: 114}
+    cis: {cis_rhel9: 1.1.2.7.1, cis_ubuntu2404: 1.1.2.7.1, cis_debian12: 1.1.2.7.1}
   - key: linux.filesystem.home_partition
     title: Ensure /home is a separate partition
     ids: {ubuntu: 1016, debian: 11016, redhat: 2016, rocky: 3016, centos: 5016, suse: 215, oraclelinux: 115}
+    cis: {cis_rhel9: 1.1.2.3.1, cis_ubuntu2404: 1.1.2.3.1, cis_debian12: 1.1.2.3.1}
   - key: linux.filesystem.home_nodev
     title: Ensure nodev option is set on /home
     ids: {ubuntu: 1017, debian: 11017, redhat: 2017, rocky: 3017, centos: 5017, suse: 216, oraclelinux: 116}
+    cis: {cis_rhel9: 1.1.2.3.2, cis_ubuntu2404: 1.1.2.3.2, cis_debian12: 1.1.2.3.2}
   - key: linux.filesystem.sticky_bit
     title: Ensure sticky bit is set on all world-writable directories
     ids: {ubuntu: 1018, debian: 11018, redhat: 2018, rocky: 3018, centos: 5018, suse: 217, oraclelinux: 117}
+    cis: {cis_rhel9: 7.1.11, cis_ubuntu2404: 7.1.11, cis_debian12: 7.1.11}
   - key: linux.integrity.aide_installed
     title: Ensure AIDE is installed
     ids: {ubuntu: 1019, debian: 11019, redhat: 2019, rocky: 3019, centos: 5019, suse: 218, oraclelinux: 118}
+    cis: {cis_rhel9: 6.1.1, cis_ubuntu2404: 6.3.1, cis_debian12: 6.3.1}
   - key: linux.hardening.core_dumps_restricted
     title: Ensure core dumps are restricted
     ids: {ubuntu: 1020, debian: 11020, redhat: 2020, rocky: 3020, centos: 5020, suse: 219, oraclelinux: 119}
+    cis: {cis_ubuntu2404: 1.5.3, cis_debian12: 1.5.3}
   - key: linux.hardening.aslr_enabled
     title: Ensure address space layout randomization (ASLR) is enabled
     ids: {ubuntu: 1021, debian: 11021, redhat: 2021, rocky: 3021, centos: 5021, suse: 220, oraclelinux: 120}
+    cis: {cis_rhel9: 1.5.1, cis_ubuntu2404: 1.5.1, cis_debian12: 1.5.1}
   - key: linux.hardening.prelink_removed
     title: Ensure prelink is not installed
     ids: {ubuntu: 1022, debian: 11022, redhat: 2022, rocky: 3022, centos: 5022, suse: 221, oraclelinux: 121}
+    cis: {cis_ubuntu2404: 1.5.4}
   - key: linux.mac.selinux_installed
     title: Ensure SELinux is installed
     ids: {ubuntu: 1023, debian: 11023, redhat: 2023, rocky: 3023, centos: 5023, suse: 222, oraclelinux: 122}
+    cis: {cis_rhel9: 1.3.1.1}
   - key: linux.mac.selinux_not_disabled
     title: Ensure SELinux is not disabled
     ids: {ubuntu: 1024, debian: 11024, redhat: 2024, rocky: 3024, centos: 5024, suse: 223, oraclelinux: 123}
+    cis: {cis_rhel9: 1.3.1.4}
   - key: linux.mac.selinux_mode
     title: Ensure SELinux mode is enforcing or permissive
     ids: {ubuntu: 1025, debian: 11025, redhat: 2025, rocky: 3025, centos: 5025, suse: 224, oraclelinux: 124}
+    cis: {cis_rhel9: 1.3.1.4}
   - key: linux.mac.selinux_enforcing
     title: Ensure SELinux mode is enforcing
     ids: {ubuntu: 1026, debian: 11026, redhat: 2026, rocky: 3026, centos: 5026, suse: 225, oraclelinux: 125}
+    cis: {cis_rhel9: 1.3.1.5}
   - key: linux.mac.setroubleshoot_removed
     title: Ensure SETroubleshoot is not installed
     ids: {ubuntu: 1027, debian: 11027, redhat: 2027, rocky: 3027, centos: 5027, suse: 226, oraclelinux: 126}
+    cis: {cis_rhel9: 1.3.1.8}
   - key: linux.mac.mcstrans_removed
     title: Ensure the MCS Translation Service (mcstrans) is not installed
     ids: {ubuntu: 1028, debian: 11028, redhat: 2028, rocky: 3028, centos: 5028, suse: 227, oraclelinux: 127}
+    cis: {cis_rhel9: 1.3.1.7}
   - key: linux.banner.login_banner
     title: Ensure a login warning banner is configured
     ids: {ubuntu: 1029, debian: 11029, redhat: 2029, rocky: 3029, centos: 5029, suse: 228, oraclelinux: 128}
+    cis: {cis_rhel9: 1.7.2, cis_ubuntu2404: 1.6.2, cis_debian12: 1.6.2}
   - key: linux.banner.banner_no_os_info
     title: Ensure the login banner does not disclose OS information
     ids: {ubuntu: 1030, debian: 11030, redhat: 2030, rocky: 3030, centos: 5030, suse: 229, oraclelinux: 129}
+    cis: {cis_rhel9: [1.7.1, 1.7.2, 1.7.3], cis_ubuntu2404: [1.6.1, 1.6.2, 1.6.3], cis_debian12: [1.6.1, 1.6.2, 1.6.3]}
   - key: linux.time.clock_synchronized
     title: Ensure the system clock is synchronized
     ids: {ubuntu: 1031, debian: 11031, redhat: 2031, rocky: 3031, centos: 5031, suse: 230, oraclelinux: 130}
   - key: linux.time.chrony_enabled
     title: Ensure chrony is enabled
     ids: {ubuntu: 1032, debian: 11032, redhat: 2032, rocky: 3032, centos: 5032, suse: 231, oraclelinux: 131}
+    cis: {cis_rhel9: 2.3.1, cis_ubuntu2404: 2.3.3.3, cis_debian12: 2.3.3.3}
   - key: linux.time.ntp_enabled
     title: Ensure ntp is enabled
     ids: {ubuntu: 1033, debian: 11033, redhat: 2033, rocky: 3033, centos: 5033, suse: 232, oraclelinux: 132}
   - key: linux.services.xinetd_removed
     title: Ensure xinetd is not installed
     ids: {ubuntu: 1034, debian: 11034, redhat: 2034, rocky: 3034, centos: 5034, suse: 233, oraclelinux: 133}
+    cis: {cis_rhel9: 2.1.19, cis_ubuntu2404: 2.1.19, cis_debian12: 2.1.19}
   - key: linux.services.xorg_removed
     title: Ensure the X Window System is not installed
     ids: {ubuntu: 1035, debian: 11035, redhat: 2035, rocky: 3035, centos: 5035, suse: 234, oraclelinux: 134}
+    cis: {cis_rhel9: 2.1.20, cis_ubuntu2404: 2.1.20, cis_debian12: 2.1.20}
   - key: linux.services.avahi_disabled
     title: Ensure the Avahi server is not enabled
     ids: {ubuntu: 1036, debian: 11036, redhat: 2036, rocky: 3036, centos: 5036, suse: 235, oraclelinux: 135}
+    cis: {cis_rhel9: 2.1.2, cis_ubuntu2404: 2.1.2, cis_debian12: 2.1.2}
   - key: linux.services.cups_disabled
     title: Ensure CUPS is not enabled
     ids: {ubuntu: 1037, debian: 11037, redhat: 2037, rocky: 3037, centos: 5037, suse: 236, oraclelinux: 136}
+    cis: {cis_rhel9: 2.1.11, cis_ubuntu2404: 2.1.11, cis_debian12: 2.1.11}
   - key: linux.services.dhcp_server_removed
     title: Ensure a DHCP server is not installed
     ids: {ubuntu: 1038, debian: 11038, redhat: 2038, rocky: 3038, centos: 5038, suse: 237, oraclelinux: 137}
+    cis: {cis_rhel9: 2.1.3, cis_ubuntu2404: 2.1.3, cis_debian12: 2.1.3}
   - key: linux.services.ldap_server_removed
     title: Ensure an LDAP server is not installed
     ids: {ubuntu: 1039, debian: 11039, redhat: 2039, rocky: 3039, centos: 5039, suse: 238, oraclelinux: 138}
+    cis: {cis_ubuntu2404: 2.1.7, cis_debian12: 2.1.7}
   - key: linux.services.dns_server_removed
     title: Ensure a DNS server is not installed
     ids: {ubuntu: 1040, debian: 11040, redhat: 2040, rocky: 3040, centos: 5040, suse: 239, oraclelinux: 139}
+    cis: {cis_rhel9: 2.1.4, cis_ubuntu2404: 2.1.4, cis_debian12: 2.1.4}
   - key: linux.services.ftp_server_removed
     title: Ensure an FTP server is not installed
     ids: {ubuntu: 1041, debian: 11041, redhat: 2041, rocky: 3041, centos: 5041, suse: 240, oraclelinux: 140}
+    cis: {cis_rhel9: 2.1.7, cis_ubuntu2404: 2.1.6, cis_debian12: 2.1.6}
   - key: linux.services.http_server_removed
     title: Ensure an HTTP server is not installed
     ids: {ubuntu: 1042, debian: 11042, redhat: 2042, rocky: 3042, centos: 5042, suse: 241, oraclelinux: 141}
+    cis: {cis_rhel9: 2.1.18, cis_ubuntu2404: 2.1.18, cis_debian12: 2.1.18}
   - key: linux.services.imap_pop3_removed
     title: Ensure an IMAP/POP3 server is not installed
     ids: {ubuntu: 1043, debian: 11043, redhat: 2043, rocky: 3043, centos: 5043, suse: 242, oraclelinux: 142}
+    cis: {cis_rhel9: 2.1.8, cis_ubuntu2404: 2.1.8, cis_debian12: 2.1.8}
   - key: linux.services.samba_removed
     title: Ensure Samba is not installed
     ids: {ubuntu: 1044, debian: 11044, redhat: 2044, rocky: 3044, centos: 5044, suse: 243, oraclelinux: 143}
+    cis: {cis_rhel9: 2.1.6, cis_ubuntu2404: 2.1.14, cis_debian12: 2.1.14}
   - key: linux.services.http_proxy_removed
     title: Ensure an HTTP proxy server is not installed
     ids: {ubuntu: 1045, debian: 11045, redhat: 2045, rocky: 3045, centos: 5045, suse: 244, oraclelinux: 144}
+    cis: {cis_rhel9: 2.1.17, cis_ubuntu2404: 2.1.17, cis_debian12: 2.1.17}
   - key: linux.services.nis_server_removed
     title: Ensure the NIS server is not installed
     ids: {ubuntu: 1046, debian: 11046, redhat: 2046, rocky: 3046, centos: 5046, suse: 245, oraclelinux: 145}
+    cis: {cis_rhel9: 2.1.10, cis_ubuntu2404: 2.1.10, cis_debian12: 2.1.10}
   - key: linux.services.telnet_server_removed
     title: Ensure the telnet server is not installed
     ids: {ubuntu: 1047, debian: 11047, redhat: 2047, rocky: 3047, centos: 5047, suse: 246, oraclelinux: 146}
+    cis: {cis_rhel9: 2.1.15}
   - key: linux.services.mta_local_only
     title: Ensure the mail transfer agent is configured for local-only mode
     ids: {ubuntu: 1048, debian: 11048, redhat: 2048, rocky: 3048, centos: 5048, suse: 247, oraclelinux: 147}
+    cis: {cis_rhel9: 2.1.21, cis_ubuntu2404: 2.1.21, cis_debian12: 2.1.21}
   - key: linux.services.nfs_disabled
     title: Ensure the NFS server is not enabled
     ids: {ubuntu: 1049, debian: 11049, redhat: 2049, rocky: 3049, centos: 5049, suse: 248, oraclelinux: 148}
+    cis: {cis_rhel9: 2.1.9, cis_ubuntu2404: 2.1.9, cis_debian12: 2.1.9}
   - key: linux.clients.nis_client_removed
     title: Ensure the NIS client is not installed
     ids: {redhat: 2050, rocky: 3050, centos: 5050, suse: 249, oraclelinux: 149}
+    cis: {cis_rhel9: 2.2.3}
   - key: linux.clients.rsh_removed
     title: Ensure the rsh client is not installed
     ids: {ubuntu: 1050, debian: 11050, redhat: 2051, rocky: 3051, centos: 5051, suse: 250, oraclelinux: 150}
+    cis: {cis_ubuntu2404: 2.2.2, cis_debian12: 2.2.2}
   - key: linux.clients.talk_removed
     title: Ensure the talk client is not installed
     ids: {ubuntu: 1051, debian: 11051, redhat: 2052, rocky: 3052, centos: 5052, suse: 251, oraclelinux: 151}
+    cis: {cis_ubuntu2404: 2.2.3, cis_debian12: 2.2.3}
   - key: linux.clients.ldap_client_removed
     title: Ensure the LDAP client is not installed
     ids: {ubuntu: 1052, debian: 11052, redhat: 2053, rocky: 3053, centos: 5053, suse: 252, oraclelinux: 152}
+    cis: {cis_rhel9: 2.2.2, cis_ubuntu2404: 2.2.5, cis_debian12: 2.2.5}
   - key: linux.network.ip_forward_disabled
     title: Ensure IP forwarding is disabled
     ids: {ubuntu: 1053, debian: 11053, redhat: 2054, rocky: 3054, centos: 5054, suse: 253, oraclelinux: 153}
+    cis: {cis_rhel9: 3.3.1, cis_ubuntu2404: 3.3.1, cis_debian12: 3.3.1}
   - key: linux.network.send_redirects_disabled
     title: Ensure packet redirect sending is disabled
     ids: {ubuntu: 1054, debian: 11054, redhat: 2055, rocky: 3055, centos: 5055, suse: 254, oraclelinux: 154}
+    cis: {cis_rhel9: 3.3.2, cis_ubuntu2404: 3.3.2, cis_debian12: 3.3.2}
   - key: linux.network.source_route_rejected
     title: Ensure source routed packets are not accepted
     ids: {ubuntu: 1055, debian: 11055, redhat: 2056, rocky: 3056, centos: 5056, suse: 255, oraclelinux: 155}
+    cis: {cis_rhel9: 3.3.8, cis_ubuntu2404: 3.3.8, cis_debian12: 3.3.8}
   - key: linux.network.icmp_redirects_rejected
     title: Ensure ICMP redirects are not accepted
     ids: {ubuntu: 1056, debian: 11056, redhat: 2057, rocky: 3057, centos: 5057, suse: 256, oraclelinux: 156}
+    cis: {cis_rhel9: 3.3.5, cis_ubuntu2404: 3.3.5, cis_debian12: 3.3.5}
   - key: linux.network.secure_redirects_rejected
     title: Ensure secure ICMP redirects are not accepted
     ids: {ubuntu: 1057, debian: 11057, redhat: 2058, rocky: 3058, centos: 5058, suse: 257, oraclelinux: 157}
+    cis: {cis_rhel9: 3.3.6, cis_ubuntu2404: 3.3.6, cis_debian12: 3.3.6}
   - key: linux.network.log_martians
     title: Ensure suspicious (martian) packets are logged
     ids: {ubuntu: 1058, debian: 11058, redhat: 2059, rocky: 3059, centos: 5059, suse: 258, oraclelinux: 158}
+    cis: {cis_rhel9: 3.3.9, cis_ubuntu2404: 3.3.9, cis_debian12: 3.3.9}
   - key: linux.network.ignore_broadcast_icmp
     title: Ensure broadcast ICMP requests are ignored
     ids: {ubuntu: 1059, debian: 11059, redhat: 2060, rocky: 3060, centos: 5060, suse: 259, oraclelinux: 159}
+    cis: {cis_rhel9: 3.3.4, cis_ubuntu2404: 3.3.4, cis_debian12: 3.3.4}
   - key: linux.network.ignore_bogus_icmp
     title: Ensure bogus ICMP responses are ignored
     ids: {ubuntu: 1060, debian: 11060, redhat: 2061, rocky: 3061, centos: 5061, suse: 260, oraclelinux: 160}
+    cis: {cis_rhel9: 3.3.3, cis_ubuntu2404: 3.3.3, cis_debian12: 3.3.3}
   - key: linux.network.rp_filter
     title: Ensure reverse path filtering is enabled
     ids: {ubuntu: 1061, debian: 11061, redhat: 2062, rocky: 3062, centos: 5062, suse: 261, oraclelinux: 161}
+    cis: {cis_rhel9: 3.3.7, cis_ubuntu2404: 3.3.7, cis_debian12: 3.3.7}
   - key: linux.network.tcp_syncookies
     title: Ensure TCP SYN cookies are enabled
     ids: {ubuntu: 1062, debian: 11062, redhat: 2063, rocky: 3063, centos: 5063, suse: 262, oraclelinux: 162}
+    cis: {cis_rhel9: 3.3.10, cis_ubuntu2404: 3.3.10, cis_debian12: 3.3.10}
   - key: linux.tcp_wrappers.tcp_wrappers_installed
     title: Ensure TCP Wrappers is installed
     ids: {ubuntu: 1063, debian: 11063, redhat: 2064, rocky: 3064, centos: 5064, suse: 263, oraclelinux: 163}
@@ -236,204 +316,265 @@ controls:
   - key: linux.firewall.firewall_enabled
     title: Ensure a host firewall is enabled
     ids: {ubuntu: 1068, debian: 11068, redhat: 2069, rocky: 3069, centos: 5069, suse: 268, oraclelinux: 168}
+    cis: {cis_rhel9: 4.1.2, cis_ubuntu2404: 4.1.1, cis_debian12: 4.1.1}
   - key: linux.firewall.firewall_rules
     title: Ensure firewall rules are configured
     ids: {ubuntu: 1069, debian: 11069, redhat: 2070, rocky: 3070, centos: 5070, suse: 269, oraclelinux: 169}
   - key: linux.ssh.sshd_config_perms
     title: Ensure permissions on /etc/ssh/sshd_config are configured
     ids: {ubuntu: 1070, debian: 11070, redhat: 2071, rocky: 3071, centos: 5071, suse: 270, oraclelinux: 170}
+    cis: {cis_rhel9: 5.1.1, cis_ubuntu2404: 5.1.1, cis_debian12: 5.1.1}
   - key: linux.ssh.ssh_protocol_2
     title: Ensure SSH Protocol is set to 2
     ids: {ubuntu: 1071, debian: 11071, redhat: 2072, rocky: 3072, centos: 5072, suse: 271, oraclelinux: 171}
   - key: linux.ssh.ssh_loglevel
     title: Ensure SSH LogLevel is INFO or VERBOSE
     ids: {ubuntu: 1072, debian: 11072, redhat: 2073, rocky: 3073, centos: 5073, suse: 272, oraclelinux: 172}
+    cis: {cis_rhel9: 5.1.15, cis_ubuntu2404: 5.1.14, cis_debian12: 5.1.14}
   - key: linux.ssh.ssh_x11_forwarding_disabled
     title: Ensure SSH X11 forwarding is disabled
     ids: {ubuntu: 1073, debian: 11073, redhat: 2074, rocky: 3074, centos: 5074, suse: 273, oraclelinux: 173}
+    cis: {cis_rhel9: 5.1.10, cis_ubuntu2404: 5.1.8, cis_debian12: 5.1.8}
   - key: linux.ssh.ssh_max_auth_tries
     title: Ensure SSH MaxAuthTries is set to 4 or less
     ids: {ubuntu: 1074, debian: 11074, redhat: 2075, rocky: 3075, centos: 5075, suse: 274, oraclelinux: 174}
+    cis: {cis_rhel9: 5.1.16, cis_ubuntu2404: 5.1.16, cis_debian12: 5.1.16}
   - key: linux.ssh.ssh_root_login_disabled
     title: Ensure SSH root login is disabled
     ids: {ubuntu: 1075, debian: 11075, redhat: 2076, rocky: 3076, centos: 5076, suse: 275, oraclelinux: 175}
+    cis: {cis_rhel9: 5.1.20, cis_ubuntu2404: 5.1.20, cis_debian12: 5.1.20}
   - key: linux.logging.rsyslog_enabled
     title: Ensure rsyslog is installed and enabled
     ids: {ubuntu: 1076, debian: 11076, redhat: 2077, rocky: 3077, centos: 5077, suse: 276, oraclelinux: 176}
+    cis: {cis_rhel9: [6.2.3.1, 6.2.3.2], cis_ubuntu2404: [6.1.3.1, 6.1.3.2], cis_debian12: [6.1.3.1, 6.1.3.2]}
   - key: linux.logging.log_file_perms
     title: Ensure permissions on log files are configured
     ids: {ubuntu: 1077, debian: 11077, redhat: 2078, rocky: 3078, centos: 5078, suse: 277, oraclelinux: 177}
+    cis: {cis_rhel9: 6.2.4.1, cis_ubuntu2404: 6.1.4.1, cis_debian12: 6.1.4.1}
   - key: linux.audit.audit_rules
     title: Ensure audit rules are configured
     ids: {ubuntu: 1078, debian: 11078, redhat: 2079, rocky: 3079, centos: 5079, suse: 278, oraclelinux: 178}
   - key: linux.audit.auditd_installed
     title: Ensure auditd is installed
     ids: {ubuntu: 1079, debian: 11079, redhat: 2080, rocky: 3080, centos: 5080, suse: 279, oraclelinux: 179}
+    cis: {cis_rhel9: 6.3.1.1, cis_ubuntu2404: 6.2.1.1, cis_debian12: 6.2.1.1}
   - key: linux.audit.auditd_enabled
     title: Ensure the auditd service is enabled and running
     ids: {ubuntu: 1080, debian: 11080, redhat: 2081, rocky: 3081, centos: 5081, suse: 280, oraclelinux: 180}
+    cis: {cis_rhel9: 6.3.1.4, cis_ubuntu2404: 6.2.1.2, cis_debian12: 6.2.1.2}
   - key: linux.auth.lockout_module
     title: Ensure an account lockout PAM module is configured
     ids: {ubuntu: 1081, debian: 11081, redhat: 2082, rocky: 3082, centos: 5082, suse: 281, oraclelinux: 181}
+    cis: {cis_rhel9: 5.3.2.2, cis_ubuntu2404: 5.3.2.2, cis_debian12: 5.3.2.2}
   - key: linux.auth.pwquality
     title: Ensure password quality requirements are configured
     ids: {ubuntu: 1082, debian: 11082, redhat: 2083, rocky: 3083, centos: 5083, suse: 282, oraclelinux: 182}
+    cis: {cis_rhel9: [5.3.3.2.2, 5.3.3.2.3], cis_ubuntu2404: [5.3.3.2.2, 5.3.3.2.3], cis_debian12: [5.3.3.2.2, 5.3.3.2.3]}
   - key: linux.auth.lockout_deny
     title: Ensure lockout after failed password attempts is configured
     ids: {ubuntu: 1083, debian: 11083, redhat: 2084, rocky: 3084, centos: 5084, suse: 283, oraclelinux: 183}
+    cis: {cis_rhel9: 5.3.3.1.1, cis_ubuntu2404: 5.3.3.1.1, cis_debian12: 5.3.3.1.1}
   - key: linux.auth.password_reuse
     title: Ensure password reuse is limited
     ids: {ubuntu: 1084, debian: 11084, redhat: 2085, rocky: 3085, centos: 5085, suse: 284, oraclelinux: 184}
+    cis: {cis_rhel9: 5.3.3.3.1, cis_ubuntu2404: 5.3.3.3.1, cis_debian12: 5.3.3.3.1}
   - key: linux.auth.password_hash_sha512
     title: Ensure the password hashing algorithm is SHA-512 or yescrypt
     ids: {ubuntu: 1085, debian: 11085, redhat: 2086, rocky: 3086, centos: 5086, suse: 285, oraclelinux: 185}
+    cis: {cis_rhel9: [5.3.3.4.3, 5.4.1.4], cis_ubuntu2404: [5.3.3.4.3, 5.4.1.4], cis_debian12: [5.3.3.4.3, 5.4.1.4]}
   - key: linux.auth.pass_max_days
     title: Ensure password expiration is 90 days or less
     ids: {ubuntu: 1086, debian: 11086, redhat: 2087, rocky: 3087, centos: 5087, suse: 286, oraclelinux: 186}
+    cis: {cis_rhel9: 5.4.1.1, cis_ubuntu2404: 5.4.1.1, cis_debian12: 5.4.1.1}
   - key: linux.auth.password_expiry_set
     title: Ensure user password expiration is set
     ids: {ubuntu: 1087, debian: 11087, redhat: 2088, rocky: 3088, centos: 5088, suse: 287, oraclelinux: 187}
+    cis: {cis_rhel9: 5.4.1.1, cis_ubuntu2404: 5.4.1.1, cis_debian12: 5.4.1.1}
   - key: linux.auth.pass_min_days
     title: Ensure minimum days between password changes is 1 or more
     ids: {ubuntu: 1088, debian: 11088, redhat: 2089, rocky: 3089, centos: 5089, suse: 288, oraclelinux: 188}
+    cis: {cis_rhel9: 5.4.1.2, cis_ubuntu2404: 5.4.1.2, cis_debian12: 5.4.1.2}
   - key: linux.auth.pass_warn_age
     title: Ensure password expiration warning is 7 days or more
     ids: {ubuntu: 1089, debian: 11089, redhat: 2090, rocky: 3090, centos: 5090, suse: 289, oraclelinux: 189}
+    cis: {cis_rhel9: 5.4.1.3, cis_ubuntu2404: 5.4.1.3, cis_debian12: 5.4.1.3}
   - key: linux.auth.inactive_lock
     title: Ensure the inactive password lock (INACTIVE) is configured
     ids: {ubuntu: 1090, debian: 11090, redhat: 2091, rocky: 3091, centos: 5091, suse: 290, oraclelinux: 190}
+    cis: {cis_rhel9: 5.4.1.5, cis_ubuntu2404: 5.4.1.5, cis_debian12: 5.4.1.5}
   - key: windows.password.min_length
     title: Ensure minimum password length is 8 or more characters
     ids: {windows: 4001}
+    cis: {cis_windows2022: 1.1.4}
   - key: windows.password.complexity
     title: Ensure password complexity requirements are enabled
     ids: {windows: 4002}
+    cis: {cis_windows2022: 1.1.5}
   - key: windows.password.history
     title: Ensure password history remembers 24 or more passwords
     ids: {windows: 4003}
+    cis: {cis_windows2022: 1.1.1}
   - key: windows.password.no_reversible_encryption
     title: Ensure passwords are not stored using reversible encryption
     ids: {windows: 4004}
+    cis: {cis_windows2022: 1.1.7}
   - key: windows.lockout.duration
     title: Ensure account lockout duration is 15 minutes or more
     ids: {windows: 4005}
+    cis: {cis_windows2022: 1.2.1}
   - key: windows.lockout.threshold
     title: Ensure account lockout threshold is between 1 and 5 attempts
     ids: {windows: 4006}
+    cis: {cis_windows2022: 1.2.2}
   - key: windows.rights.act_as_os
     title: "Ensure 'Act as part of the operating system' is assigned to No One"
     ids: {windows: 4007}
+    cis: {cis_windows2022: 2.2.4}
   - key: windows.banner.legal_notice
     title: Ensure a logon legal notice title and text are configured
     ids: {windows: 4008}
+    cis: {cis_windows2022: [2.3.7.4, 2.3.7.5]}
   - key: windows.accounts.guest_disabled
     title: Ensure the Guest account is disabled
     ids: {windows: 4009}
+    cis: {cis_windows2022: 2.3.1.1}
   - key: windows.audit.application_group_management
     title: "Ensure 'Application Group Management' auditing includes Success"
     ids: {windows: 4010}
+    cis: {cis_windows2022: 17.2.1}
   - key: windows.audit.computer_account_management
     title: "Ensure 'Computer Account Management' auditing includes Success"
     ids: {windows: 4011}
+    cis: {cis_windows2022: 17.2.2}
   - key: windows.audit.distribution_group_management
     title: "Ensure 'Distribution Group Management' auditing includes Success"
     ids: {windows: 4012}
+    cis: {cis_windows2022: 17.2.3}
   - key: windows.audit.other_account_management_events
     title: "Ensure 'Other Account Management Events' auditing includes Success"
     ids: {windows: 4013}
+    cis: {cis_windows2022: 17.2.4}
   - key: windows.audit.security_group_management
     title: "Ensure 'Security Group Management' auditing includes Success"
     ids: {windows: 4014}
+    cis: {cis_windows2022: 17.2.5}
   - key: windows.audit.process_creation
     title: "Ensure 'Process Creation' auditing includes Success"
     ids: {windows: 4015}
+    cis: {cis_windows2022: 17.3.2}
   - key: windows.audit.directory_service_access
     title: "Ensure 'Directory Service Access' auditing includes Failure"
     ids: {windows: 4016}
+    cis: {cis_windows2022: 17.4.1}
   - key: windows.audit.directory_service_changes
     title: "Ensure 'Directory Service Changes' auditing includes Success"
     ids: {windows: 4017}
+    cis: {cis_windows2022: 17.4.2}
   - key: windows.audit.account_lockout
     title: "Ensure 'Account Lockout' auditing includes Failure"
     ids: {windows: 4018}
+    cis: {cis_windows2022: 17.5.1}
   - key: windows.audit.logoff
     title: "Ensure 'Logoff' auditing includes Success"
     ids: {windows: 4019}
+    cis: {cis_windows2022: 17.5.3}
   - key: windows.audit.other_logon_logoff_events
     title: "Ensure 'Other Logon/Logoff Events' auditing includes Success"
     ids: {windows: 4020}
+    cis: {cis_windows2022: 17.5.5}
   - key: windows.audit.special_logon
     title: "Ensure 'Special Logon' auditing includes Success"
     ids: {windows: 4021}
+    cis: {cis_windows2022: 17.5.6}
   - key: windows.audit.audit_policy_change
     title: "Ensure 'Audit Policy Change' auditing includes Success"
     ids: {windows: 4022}
+    cis: {cis_windows2022: 17.7.1}
   - key: windows.audit.authentication_policy_change
     title: "Ensure 'Authentication Policy Change' auditing includes Success"
     ids: {windows: 4023}
+    cis: {cis_windows2022: 17.7.2}
   - key: windows.audit.sensitive_privilege_use
     title: "Ensure 'Sensitive Privilege Use' auditing includes Success"
     ids: {windows: 4024}
+    cis: {cis_windows2022: 17.8.1}
   - key: windows.defender.realtime_protection
     title: Ensure antivirus real-time protection is enabled
     ids: {windows: 4025}
+    cis: {cis_windows2022: 18.10.43.10.3}
   - key: windows.backup.policy
     title: Ensure a Windows Server Backup policy is configured
     ids: {windows: 4026}
   - key: windows.network.smb1_disabled
     title: Ensure the SMBv1 server protocol is disabled
     ids: {windows: 4037}
+    cis: {cis_windows2022: 18.4.3}
   - key: windows.network.smb_signing_required
     title: Ensure the SMB server requires message signing
     ids: {windows: 4038}
+    cis: {cis_windows2022: 2.3.9.2}
   - key: windows.remote.rdp_nla_required
     title: Ensure Remote Desktop requires Network Level Authentication
     ids: {windows: 4039}
+    cis: {cis_windows2022: 18.10.57.3.9.4}
   - key: windows.firewall.all_profiles_enabled
     title: Ensure Windows Firewall is enabled for all profiles
     ids: {windows: 4040}
+    cis: {cis_windows2022: [9.1.1, 9.2.1, 9.3.1]}
   - key: windows.uac.enabled
     title: Ensure User Account Control is enabled
     ids: {windows: 4041}
+    cis: {cis_windows2022: 2.3.17.6}
   - key: windows.uac.admin_consent_prompt
     title: Ensure UAC prompts administrators for consent or credentials on the secure desktop
     ids: {windows: 4042}
+    cis: {cis_windows2022: 2.3.17.2}
   - key: windows.network.llmnr_disabled
     title: Ensure LLMNR (multicast name resolution) is disabled
     ids: {windows: 4043}
+    cis: {cis_windows2022: 18.6.4.4}
   - key: windows.credentials.wdigest_disabled
     title: Ensure WDigest does not store plaintext credentials
     ids: {windows: 4044}
+    cis: {cis_windows2022: 18.4.7}
   - key: windows.credentials.lsa_protection
     title: Ensure LSA protection (RunAsPPL) is enabled
     ids: {windows: 4045}
+    cis: {cis_windows2022: 18.9.26.2}
   - key: windows.network.anonymous_enumeration_restricted
     title: Ensure anonymous enumeration of accounts and shares is restricted
     ids: {windows: 4046}
+    cis: {cis_windows2022: [2.3.10.2, 2.3.10.3]}
   - key: windows.network.ntlmv2_only
     title: Ensure LAN Manager authentication accepts NTLMv2 only
     ids: {windows: 4047}
+    cis: {cis_windows2022: 2.3.11.7}
   - key: windows.hardening.autorun_disabled
     title: Ensure AutoPlay is turned off for all drives
     ids: {windows: 4048}
+    cis: {cis_windows2022: 18.10.8.3}
   - key: windows.services.remote_registry_disabled
     title: Ensure the Remote Registry service is disabled
     ids: {windows: 4049}
   - key: windows.logging.powershell_script_block
     title: Ensure PowerShell script block logging is enabled
     ids: {windows: 4050}
+    cis: {cis_windows2022: 18.10.87.1}
   - key: windows.logging.security_log_size
     title: Ensure the Security event log is at least 196608 KB
     ids: {windows: 4051}
+    cis: {cis_windows2022: 18.10.26.2.2}
   - key: windows.encryption.bitlocker_os_drive
     title: Ensure BitLocker protects the operating system drive
     ids: {windows: 4052}
   - key: windows.accounts.administrator_renamed
     title: Ensure the built-in Administrator account is renamed
     ids: {windows: 4053}
+    cis: {cis_windows2022: 2.3.1.3}
   - key: windows.session.inactivity_limit
     title: Ensure the machine inactivity limit is 900 seconds or less
     ids: {windows: 4054}
+    cis: {cis_windows2022: 2.3.7.3}
   - key: network.hostname
     title: Ensure a non-default hostname is configured
     ids: {iosxe: 7001, junos: 8001, iosxr: 9001, nxos: 10001}

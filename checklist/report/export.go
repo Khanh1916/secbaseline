@@ -125,14 +125,21 @@ func WriteSARIF(w io.Writer, rep *runner.Report) error {
 	if rep.Summary.HasScore() {
 		run.Properties["score"] = rep.Summary.Score
 	}
+	if rep.Platform.Benchmark != "" {
+		run.Properties["benchmark"] = rep.Platform.Benchmark
+	}
 	for i, c := range rep.Checks {
 		path := scriptPath(rep, c.ID)
-		run.Tool.Driver.Rules = append(run.Tool.Driver.Rules, sarifRule{
+		rule := sarifRule{
 			ID:               c.Key,
 			ShortDescription: sarifText{c.Title},
 			HelpURI:          repoURL + "/blob/master/" + path,
 			Properties:       map[string]any{"tags": []string{"security", c.Section, rep.Platform.Kind}},
-		})
+		}
+		if len(c.CIS) > 0 {
+			rule.Properties["cis"] = c.CIS
+		}
+		run.Tool.Driver.Rules = append(run.Tool.Driver.Rules, rule)
 		level := ""
 		switch c.Status {
 		case runner.StatusFail, runner.StatusWaived:
@@ -259,20 +266,27 @@ func WriteJUnit(w io.Writer, rep *runner.Report) error {
 
 // --- CSV -------------------------------------------------------------------
 
-// WriteCSV writes one row per check, for spreadsheets.
+// WriteCSV writes one row per check, for spreadsheets. New columns are added
+// at the end, so that existing spreadsheets keep their column positions.
 func WriteCSV(w io.Writer, rep *runner.Report) error {
 	cw := csv.NewWriter(w)
 	subject := rep.Subject()
 	cw.Write([]string{"platform", "subject", "key", "id", "title", "section", "status", "message",
-		"details", "waiver_reason", "waiver_approved_by", "waiver_expires", "exit_code", "duration_ms", "started_at"})
+		"details", "waiver_reason", "waiver_approved_by", "waiver_expires", "exit_code", "duration_ms", "started_at",
+		"cis", "benchmark"})
 	for _, c := range rep.Checks {
 		var reason, by, expires string
 		if c.Waiver != nil {
 			reason, by, expires = c.Waiver.Reason, c.Waiver.ApprovedBy, c.Waiver.Expires
 		}
+		benchmark := ""
+		if len(c.CIS) > 0 {
+			benchmark = rep.Platform.Benchmark
+		}
 		cw.Write([]string{rep.Platform.Key, subject, c.Key, c.ID, c.Title, c.Section, c.Status,
 			firstNonEmpty(c.Message, c.Error), strings.Join(c.Details, " | "), reason, by, expires,
-			strconv.Itoa(c.ExitCode), strconv.FormatInt(c.DurationMS, 10), rep.StartedAt.UTC().Format(time.RFC3339)})
+			strconv.Itoa(c.ExitCode), strconv.FormatInt(c.DurationMS, 10), rep.StartedAt.UTC().Format(time.RFC3339),
+			strings.Join(c.CIS, ", "), benchmark})
 	}
 	cw.Flush()
 	return cw.Error()

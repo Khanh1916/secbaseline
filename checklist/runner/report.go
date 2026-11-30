@@ -92,6 +92,9 @@ type PlatformInfo struct {
 	Key  string `json:"key"`
 	Name string `json:"name"`
 	Kind string `json:"kind"`
+	// Benchmark is the title of the CIS benchmark that the checks' cis
+	// references point into; empty when the platform cites none.
+	Benchmark string `json:"benchmark,omitempty"`
 }
 
 // Host describes the machine the runner executed on.
@@ -146,6 +149,9 @@ type CheckResult struct {
 	Output     string   `json:"output,omitempty"`
 	Stderr     string   `json:"stderr,omitempty"`
 	Waiver     *Waiver  `json:"waiver,omitempty"`
+	// CIS lists the recommendations of the platform's benchmark
+	// (PlatformInfo.Benchmark) that the check covers.
+	CIS []string `json:"cis,omitempty"`
 }
 
 // Waiver records the accepted exception that turned a failing check into StatusWaived.

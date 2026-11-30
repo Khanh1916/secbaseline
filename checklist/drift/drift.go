@@ -43,7 +43,7 @@ type Result struct {
 	ScoreDelta  float64           `json:"score_delta"` // 0 unless HasDelta
 	Regressions []CheckChange     `json:"regressions"`
 	Fixed       []CheckChange     `json:"fixed"`
-	Changed     []CheckChange     `json:"changed"` // transitions into or out of error, added, removed
+	Changed     []CheckChange     `json:"changed"` // transitions into or out of error, waived or not applicable; added, removed
 	Inventory   []InventoryChange `json:"inventory"`
 	// NotRun counts checks in only one report because the other report's
 	// selection (--only, policy profile) left them out. They are not changes.

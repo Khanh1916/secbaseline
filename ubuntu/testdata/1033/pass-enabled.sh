@@ -1,4 +1,5 @@
 #!/bin/bash
-# ntp is installed and enabled.
-pkg_install ntp
-systemctl enable ntpsec 2>/dev/null || systemctl enable ntp
+# ntp is installed and enabled, and no other time daemon is.
+timesync_none
+pkg_install ntpsec
+systemctl enable ntpsec

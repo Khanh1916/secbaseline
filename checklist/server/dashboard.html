@@ -49,7 +49,7 @@ footer { margin-top:24px; color:var(--muted); font-size:12px; }
 <section class="card">
 {{if .Subjects}}
 <div class="scroll"><table>
-  <tr><th>Host / device</th><th>Platform</th><th class="num">Score</th><th class="num">Change</th><th class="num">Pass</th><th class="num">Fail</th><th class="num">Error</th><th class="num">Waived</th><th class="num">Regressions</th><th>Last report</th></tr>
+  <tr><th>Host / device</th><th>Platform</th><th class="num">Score</th><th class="num">Change</th><th class="num">Pass</th><th class="num">Fail</th><th class="num">Error</th><th class="num">Waived</th><th class="num">N/A</th><th class="num">Regressions</th><th>Last report</th></tr>
   {{range .Subjects}}
   <tr>
     <td><a href="/s/{{.ID}}">{{.Subject}}</a></td>
@@ -60,6 +60,7 @@ footer { margin-top:24px; color:var(--muted); font-size:12px; }
     <td class="num fail">{{.Latest.Fail}}</td>
     <td class="num error">{{.Latest.Error}}</td>
     <td class="num muted">{{.Latest.Waived}}</td>
+    <td class="num muted">{{.Latest.NotApplicable}}</td>
     <td class="num">{{if .Regressions}}<span class="pill fail">{{.Regressions}}</span>{{else if .Drift}}<span class="pill error">drift</span>{{else}}<span class="muted">0</span>{{end}}</td>
     <td>{{when .LastSeen}} <span class="muted">({{.Reports}})</span></td>
   </tr>
@@ -82,6 +83,7 @@ footer { margin-top:24px; color:var(--muted); font-size:12px; }
   <div class="tile"><div class="n fail">{{.Latest.Summary.Fail}}</div><div class="l">Failed</div></div>
   <div class="tile"><div class="n error">{{.Latest.Summary.Error}}</div><div class="l">Errors</div></div>
   {{if .Latest.Summary.Waived}}<div class="tile"><div class="n">{{.Latest.Summary.Waived}}</div><div class="l">Waived</div></div>{{end}}
+  {{if .Latest.Summary.NotApplicable}}<div class="tile"><div class="n muted">{{.Latest.Summary.NotApplicable}}</div><div class="l">Not applicable</div></div>{{end}}
 </div>
 
 {{if .Trend}}

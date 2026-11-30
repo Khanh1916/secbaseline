@@ -53,7 +53,8 @@ collectors:
 3. Run `./checklist/checklist docs` to refresh the tables in the platform READMEs, then
    `./checklist/checklist lint`.
 4. Add cases that pin the verdict. Network checks can be run against the sample configuration
-   in each network directory, and against an empty file (which must fail).
+   in each network directory, and against an empty file (which must fail). A host check that
+   can report `NA` also gets an `na-<case>` setup for that state.
    - Network checks: add configurations to `<platform>/testdata/<id>/` as `pass-<case>.cfg` or
      `fail-<case>.cfg`; `go test ./runner` checks each verdict.
    - Linux checks: add setup scripts to `<platform>/testdata/<id>/` as `pass-<case>.sh` or
@@ -116,6 +117,12 @@ PASS: Account lockout deny is between 1 and 5 on every pam_faillock/pam_tally2 a
 
 - Zero or more `INFO:` lines, then exactly one `PASS: <reason>` or `FAIL: <reason>` line, directly
   followed by `exit 0` or `exit 1`.
+- A control that cannot apply to the host, whatever its administrator does, prints
+  `NA: <reason>` followed by `exit 0` instead, for example the TCP Wrappers checks on a release
+  without libwrap, or the ntp check on a host whose clock chrony synchronizes. The report shows it
+  as `not_applicable` and leaves it out of the score. Use it only for a state the control does not
+  cover, never to excuse a failure: a fleet that chooses not to follow a control excludes or waives
+  it in a policy instead.
 - Every line on stdout carries one of those prefixes. Print raw command output as detail with
   `echo "$x" | sed 's/^/INFO: /'` before the verdict.
 

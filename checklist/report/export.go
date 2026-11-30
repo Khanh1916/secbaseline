@@ -105,8 +105,9 @@ type sarifSuppression struct {
 }
 
 // WriteSARIF reports failing, waived and errored checks as SARIF results, one rule
-// per control. Passing checks produce no result. Locations point at the check
-// script in this repository, so code scanning links each alert to its check.
+// per control. Passing and not-applicable checks produce no result. Locations
+// point at the check script in this repository, so code scanning links each
+// alert to its check.
 func WriteSARIF(w io.Writer, rep *runner.Report) error {
 	subject := rep.Subject()
 	run := sarifRun{
@@ -207,7 +208,7 @@ type junitMessage struct {
 func seconds(ms int64) string { return strconv.FormatFloat(float64(ms)/1000, 'f', 3, 64) }
 
 // WriteJUnit writes one test suite with one test case per check: fail is a
-// failure, error is an error, waived is skipped.
+// failure, error is an error, waived and not applicable are skipped.
 func WriteJUnit(w io.Writer, rep *runner.Report) error {
 	subject := rep.Subject()
 	suite := junitSuite{
@@ -230,6 +231,13 @@ func WriteJUnit(w io.Writer, rep *runner.Report) error {
 				msg += ": " + c.Waiver.Reason
 			}
 			tc.Skipped = &junitMessage{Message: msg}
+			suite.Skipped++
+		case runner.StatusNotApplicable:
+			msg := "not applicable"
+			if c.Message != "" {
+				msg += ": " + c.Message
+			}
+			tc.Skipped = &junitMessage{Message: msg, Text: body}
 			suite.Skipped++
 		}
 		suite.Cases = append(suite.Cases, tc)

@@ -57,6 +57,55 @@ pkg_remove() {
   fi
 }
 
+# LIBWRAP lists where the TCP Wrappers checks look for libwrap.
+LIBWRAP="/lib/libwrap.so.0 /lib64/libwrap.so.0 /usr/lib/libwrap.so.0 /usr/lib64/libwrap.so.0 /lib/*-linux-gnu/libwrap.so.0 /usr/lib/*-linux-gnu/libwrap.so.0"
+
+libwrap_present() {
+  local f
+  for f in $LIBWRAP; do
+    [ -e "$f" ] && return 0
+  done
+  return 1
+}
+
+# libwrap_ensure makes the TCP Wrappers checks apply: it installs libwrap from
+# the image's repositories where the release still ships it, and otherwise
+# (RHEL 8 and later) leaves a placeholder where the checks look for it, so that
+# their rules about /etc/hosts.allow and /etc/hosts.deny are still exercised.
+libwrap_ensure() {
+  local p
+  libwrap_present && return 0
+  for p in libwrap0 libwrap0t64 tcp_wrappers-libs; do
+    if pkg_available "$p"; then
+      pkg_install "$p"
+      libwrap_present && return 0
+    fi
+  done
+  if [ -d /usr/lib64 ]; then
+    : >/usr/lib64/libwrap.so.0
+  else
+    : >/usr/lib/libwrap.so.0
+  fi
+}
+
+# libwrap_remove removes libwrap, and with it every service linked against it.
+libwrap_remove() {
+  local f
+  pkg_remove tcpd tcp_wrappers libwrap0 libwrap0t64 tcp_wrappers-libs
+  for f in $LIBWRAP; do
+    rm -f "$f"
+  done
+}
+
+# timesync_none disables every time synchronization daemon the time checks
+# know, so that only the daemon a case enables afterwards is in use.
+timesync_none() {
+  local u
+  for u in chrony.service chronyd.service ntpsec.service ntpd.service ntp.service systemd-timesyncd.service; do
+    systemctl disable "$u" >/dev/null 2>&1 || true
+  done
+}
+
 # sshd_config_set replaces /etc/ssh/sshd_config with the given lines, keeping
 # the distribution's Include of sshd_config.d where it has one.
 sshd_config_set() {

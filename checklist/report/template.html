@@ -54,6 +54,8 @@ td.status { width: 72px; } td.id { width: 72px; color: var(--muted); font-varian
 .pill.skipped { color: var(--muted); background: var(--code); }
 .pill.waived { color: var(--accent); background: var(--code); }
 .tile.waived .n { color: var(--accent); }
+.pill.not_applicable { color: var(--muted); background: var(--code); }
+.tile.not_applicable .n { color: var(--muted); }
 .waiver { color: var(--muted); font-size: 12px; margin-top: 2px; }
 .ctitle { font-weight: 600; }
 .msg { color: var(--muted); }
@@ -62,8 +64,8 @@ details { margin-top: 6px; }
 summary { cursor: pointer; color: var(--accent); }
 pre { background: var(--code); border-radius: 6px; padding: 10px 12px; margin: 6px 0 0; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
   font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-body.only-fail tr.check:not(.fail), body.only-error tr.check:not(.error), body.only-pass tr.check:not(.pass), body.only-waived tr.check:not(.waived) { display: none; }
-body.only-fail section.card.checks:not(.has-fail), body.only-error section.card.checks:not(.has-error), body.only-pass section.card.checks:not(.has-pass), body.only-waived section.card.checks:not(.has-waived) { display: none; }
+body.only-fail tr.check:not(.fail), body.only-error tr.check:not(.error), body.only-pass tr.check:not(.pass), body.only-waived tr.check:not(.waived), body.only-not_applicable tr.check:not(.not_applicable) { display: none; }
+body.only-fail section.card.checks:not(.has-fail), body.only-error section.card.checks:not(.has-error), body.only-pass section.card.checks:not(.has-pass), body.only-waived section.card.checks:not(.has-waived), body.only-not_applicable section.card.checks:not(.has-not_applicable) { display: none; }
 footer { margin-top: 32px; color: var(--muted); font-size: 12px; }
 footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
 @media (max-width: 640px) { td.id { display: none; } td { padding: 10px 12px; } }
@@ -94,6 +96,7 @@ footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
     <div class="tile fail"><div class="n">{{.Summary.Fail}}</div><div class="l">Failed</div></div>
     <div class="tile error"><div class="n">{{.Summary.Error}}</div><div class="l">Errors</div></div>
     {{if .Summary.Waived}}<div class="tile waived"><div class="n">{{.Summary.Waived}}</div><div class="l">Waived</div></div>{{end}}
+    {{if .Summary.NotApplicable}}<div class="tile not_applicable"><div class="n">{{.Summary.NotApplicable}}</div><div class="l">Not applicable</div></div>{{end}}
   </div>
 </div>
 
@@ -103,15 +106,16 @@ footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
   <button type="button" data-filter="error" aria-pressed="false">Errors</button>
   <button type="button" data-filter="pass" aria-pressed="false">Passed</button>
   {{if .Summary.Waived}}<button type="button" data-filter="waived" aria-pressed="false">Waived</button>{{end}}
+  {{if .Summary.NotApplicable}}<button type="button" data-filter="not_applicable" aria-pressed="false">Not applicable</button>{{end}}
 </div>
 
 {{range .Sections}}
-<section class="card checks{{if .Fail}} has-fail{{end}}{{if .Error}} has-error{{end}}{{if .Pass}} has-pass{{end}}{{if .Waived}} has-waived{{end}}">
+<section class="card checks{{if .Fail}} has-fail{{end}}{{if .Error}} has-error{{end}}{{if .Pass}} has-pass{{end}}{{if .Waived}} has-waived{{end}}{{if .NotApplicable}} has-not_applicable{{end}}">
   <h2><span>{{section .Name}}</span><small>{{len .Checks}} check{{if ne (len .Checks) 1}}s{{end}}{{if .Fail}} · {{.Fail}} failed{{end}}{{if .Error}} · {{.Error}} errors{{end}}</small></h2>
   <table>
   {{range .Checks}}
     <tr class="check {{.Status}}">
-      <td class="status"><span class="pill {{.Status}}">{{upper .Status}}</span></td>
+      <td class="status"><span class="pill {{.Status}}">{{label .Status}}</span></td>
       <td class="id">{{.ID}}</td>
       <td>
         <div class="ctitle">{{.Title}}</div>
@@ -144,7 +148,7 @@ footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
   {{end}}
   {{range .UnusedWaivers}}
     <tr><td class="status"><span class="pill pass">UNUSED</span></td><td class="id">{{.ID}}</td>
-      <td><div class="ctitle">{{.Title}}</div><div class="msg">The check now passes; the waiver can be removed.</div><div class="key">{{.Key}}</div></td></tr>
+      <td><div class="ctitle">{{.Title}}</div><div class="msg">The check now passes or does not apply; the waiver can be removed.</div><div class="key">{{.Key}}</div></td></tr>
   {{end}}
   </table>
 </section>

@@ -1,4 +1,4 @@
 #!/bin/bash
-# chrony is installed but disabled.
+# chrony is installed but disabled, and no other time daemon is enabled.
 pkg_install chrony
-systemctl disable chrony
+timesync_none

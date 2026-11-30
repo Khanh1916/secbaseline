@@ -39,8 +39,9 @@
   listening ports or firewall rules between two runs. `--exit-code` makes it usable in CI and cron.
 - **Fleet dashboard**: `checklist serve` collects reports from many hosts and tracks each one's
   score, trend and latest changes.
-- **One output contract**: every script prints `PASS:`/`FAIL:` and exits `0`/`1`, so the checks also
-  work on their own or from other tools. `checklist lint` and CI enforce it.
+- **One output contract**: every script prints `PASS:`/`FAIL:` and exits `0`/`1` (host checks may
+  print `NA:` for a control that cannot apply to the host), so the checks also work on their own or
+  from other tools. `checklist lint` and CI enforce it.
 
 ## Coverage
 
@@ -135,11 +136,13 @@ flowchart TD
 with a per-check timeout, runs the inventory collectors, and writes the report.
 
 - **Host checks** (`.sh`, `.ps1`) print optional `INFO:` lines, then one `PASS: <reason>` or
-  `FAIL: <reason>` line, and exit `0` or `1`.
+  `FAIL: <reason>` line, and exit `0` or `1`. A control that cannot apply to the host prints
+  `NA: <reason>` and exits `0`: TCP Wrappers on a release without libwrap (RHEL 8 and later), or
+  the chrony control on a host synchronized by ntpd or systemd-timesyncd, and the other way round.
 - **Network checks** take the configuration file as argument, print `PASS` or `FAIL`, and exit `0`
   or `1`. An empty configuration fails every check.
 - A verdict that disagrees with the exit code, a missing verdict or a timeout is an `error`.
-- The score is `pass / (pass + fail)`; errors are reported separately.
+- The score is `pass / (pass + fail)`; errors and not-applicable checks are reported separately.
 
 ## Policies: profiles and waivers
 

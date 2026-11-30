@@ -6,12 +6,14 @@ import (
 	"strings"
 )
 
-var verdictLine = regexp.MustCompile(`^(PASS|FAIL)(?::\s*(.*))?$`)
+var verdictLine = regexp.MustCompile(`^(PASS|FAIL|NA)(?::\s*(.*))?$`)
 
-// parsed is a check's stdout split according to the output contract:
-// zero or more "INFO: ..." lines followed by one "PASS: ..." or "FAIL: ..." line.
+// parsed is a check's stdout split according to the output contract: zero or
+// more "INFO: ..." lines followed by one "PASS: ...", "FAIL: ..." or "NA: ..."
+// line. NA (not applicable) is for host checks whose control does not apply
+// to the host; network checks print only PASS or FAIL.
 type parsed struct {
-	verdict string // "PASS", "FAIL" or "" when no verdict line was found
+	verdict string // "PASS", "FAIL", "NA" or "" when no verdict line was found
 	message string
 	details []string
 	extra   []string // lines that follow neither convention
@@ -46,9 +48,11 @@ func parseOutput(stdout string) parsed {
 func classify(p parsed, exitCode int) (status, problem string) {
 	switch {
 	case p.verdict == "":
-		return StatusError, fmt.Sprintf("no PASS/FAIL verdict line in output (exit code %d)", exitCode)
+		return StatusError, fmt.Sprintf("no PASS/FAIL/NA verdict line in output (exit code %d)", exitCode)
 	case exitCode == 0 && p.verdict == "PASS":
 		return StatusPass, ""
+	case exitCode == 0 && p.verdict == "NA":
+		return StatusNotApplicable, ""
 	case exitCode == 1 && p.verdict == "FAIL":
 		return StatusFail, ""
 	default:

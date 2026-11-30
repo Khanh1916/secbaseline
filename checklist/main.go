@@ -380,6 +380,9 @@ func summaryLine(rep *runner.Report) string {
 	if s.Waived > 0 {
 		line += fmt.Sprintf(", %d waived", s.Waived)
 	}
+	if s.NotApplicable > 0 {
+		line += fmt.Sprintf(", %d not applicable", s.NotApplicable)
+	}
 	line += fmt.Sprintf(", %d errors", s.Error)
 	if n := len(rep.Collectors); n > 0 {
 		line += fmt.Sprintf(", %d collectors", n)

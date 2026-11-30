@@ -159,13 +159,13 @@ func (l *linter) item(file string, it catalog.Item, keys map[string]bool) {
 
 var (
 	exitStmt    = regexp.MustCompile(`^\s*exit\b\s*([^\s;#]*)`)
-	verdictSh   = regexp.MustCompile(`^\s*echo\s+(?:-e\s+)?"(PASS|FAIL): \S`)
-	verdictPs   = regexp.MustCompile(`^\s*Write-Output\s+"(PASS|FAIL): \S`)
+	verdictSh   = regexp.MustCompile(`^\s*echo\s+(?:-e\s+)?"(PASS|FAIL|NA): \S`)
+	verdictPs   = regexp.MustCompile(`^\s*Write-Output\s+"(PASS|FAIL|NA): \S`)
 	outputSh    = regexp.MustCompile(`^\s*echo(\s|$)`)
 	outputPs    = regexp.MustCompile(`^\s*Write-Output(\s|$)`)
-	prefixed    = regexp.MustCompile(`^\s*(?:echo\s+(?:-e\s+)?|Write-Output\s+)"(PASS|FAIL|INFO): `)
+	prefixed    = regexp.MustCompile(`^\s*(?:echo\s+(?:-e\s+)?|Write-Output\s+)"(PASS|FAIL|NA|INFO): `)
 	failedToken = regexp.MustCompile(`\bFAILED\b`)
-	plainVerdct = regexp.MustCompile(`^\s*echo\s+"(PASS|FAIL)[^"]*"`)
+	plainVerdct = regexp.MustCompile(`^\s*echo\s+"(PASS|FAIL|NA\b)[^"]*"`)
 	// Usage and error text on stdout hides the verdict of a network check.
 	strayMsg = regexp.MustCompile(`^\s*echo\s+"(Usage|ERROR|Error|File not found)\b`)
 )
@@ -205,7 +205,8 @@ func readScript(l *linter, path string, ps bool) ([]line, bool) {
 	return code, true
 }
 
-// hostScript enforces the host contract: INFO lines, then one PASS:/FAIL: line, then exit 0/1.
+// hostScript enforces the host contract: INFO lines, then one PASS:, FAIL: or
+// NA: line, then exit 0 (PASS, NA) or exit 1 (FAIL).
 func (l *linter) hostScript(path string, ps bool) {
 	code, ok := readScript(l, path, ps)
 	if !ok {
@@ -222,6 +223,9 @@ func (l *linter) hostScript(path string, ps bool) {
 				continue
 			}
 			want := map[string]string{"0": "PASS", "1": "FAIL"}[m[1]]
+			if m[1] == "0" {
+				want = "PASS: or NA"
+			}
 			if i == 0 {
 				l.add(path, c.n, "exit %s without a preceding %s: line", m[1], want)
 				continue
@@ -230,14 +234,14 @@ func (l *linter) hostScript(path string, ps bool) {
 			switch {
 			case v == nil:
 				l.add(path, c.n, "exit %s must directly follow a %s: line", m[1], want)
-			case v[1] != want:
+			case (v[1] == "FAIL") != (m[1] == "1"):
 				l.add(path, code[i-1].n, "%s: line followed by exit %s", v[1], m[1])
 			}
 			continue
 		}
 		t := c.text
 		if output.MatchString(t) && !strings.ContainsAny(t, "|>") && !prefixed.MatchString(t) {
-			l.add(path, c.n, "output must start with PASS:, FAIL: or INFO:")
+			l.add(path, c.n, "output must start with PASS:, FAIL:, NA: or INFO:")
 		}
 	}
 	if !endsWithExit(code, ps) {
@@ -296,6 +300,8 @@ func (l *linter) networkScript(path string) {
 		if failedToken.MatchString(c.text) {
 			l.add(path, c.n, "use FAIL, not FAILED")
 		}
+		// Network checks have no NA verdict: a control that does not apply to
+		// a device is left out with a policy profile instead.
 		if m := plainVerdct.FindString(c.text); m != "" && !strings.Contains(m, `"PASS"`) && !strings.Contains(m, `"FAIL"`) {
 			l.add(path, c.n, `network verdicts are exactly "PASS" or "FAIL"`)
 		}

@@ -3,8 +3,9 @@
 CIS-style hardening checks for Ubuntu, IDs `1001–1090`. Inventory collectors `1091–1100` are served by the Go binary (`checklist <id>`), not by scripts here.
 
 Each script runs on the target host with no arguments, prints optional `INFO:` detail
-lines followed by exactly one `PASS: <reason>` or `FAIL: <reason>` line, and exits `0` (pass) or
-`1` (fail). Most checks read root-only files, so run them as root.
+lines followed by exactly one `PASS: <reason>`, `FAIL: <reason>` or `NA: <reason>` line, and exits
+`0` (pass, or not applicable to this host) or `1` (fail).
+Most checks read root-only files, so run them as root.
 
 ## Usage
 

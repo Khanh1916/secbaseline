@@ -41,6 +41,8 @@ func TestClassify(t *testing.T) {
 		{"PASS: ok", 1, StatusError},
 		{"no verdict here", 0, StatusError},
 		{"FAIL: bad", 2, StatusError},
+		{"INFO: rpm -q tcp_wrappers: not available\nNA: TCP Wrappers does not exist on this release", 0, StatusNotApplicable},
+		{"NA: does not apply", 1, StatusError}, // not applicable is not a failure
 	}
 	for _, tt := range tests {
 		if got, _ := classify(parseOutput(tt.out), tt.exit); got != tt.status {
@@ -54,7 +56,11 @@ func TestSummarize(t *testing.T) {
 	if s.Total != 4 || s.Pass != 2 || s.Fail != 1 || s.Error != 1 || s.Score != 66.7 || !s.HasScore() {
 		t.Fatalf("summary = %+v", s)
 	}
-	for _, checks := range [][]CheckResult{nil, {{Status: StatusError}, {Status: StatusWaived}}} {
+	s = summarize([]CheckResult{{Status: StatusPass}, {Status: StatusFail}, {Status: StatusNotApplicable}, {Status: StatusNotApplicable}})
+	if s.Total != 4 || s.NotApplicable != 2 || s.Error != 0 || s.Score != 50 {
+		t.Fatalf("not applicable checks must be left out of the score: %+v", s)
+	}
+	for _, checks := range [][]CheckResult{nil, {{Status: StatusError}, {Status: StatusWaived}, {Status: StatusNotApplicable}}} {
 		if s := summarize(checks); s.HasScore() || s.Score != 0 {
 			t.Errorf("summary of %v = %+v, want no score", checks, s)
 		}

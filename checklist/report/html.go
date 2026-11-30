@@ -38,15 +38,25 @@ var page = template.Must(template.New("report").Funcs(template.FuncMap{
 		return strings.ToUpper(s[:1]) + strings.ReplaceAll(s[1:], "_", " ")
 	},
 	"upper": strings.ToUpper,
+	"label": statusLabel,
 }).Parse(pageSource))
 
+// statusLabel is the text of a status pill.
+func statusLabel(status string) string {
+	if status == runner.StatusNotApplicable {
+		return "N/A"
+	}
+	return strings.ToUpper(status)
+}
+
 type section struct {
-	Name   string
-	Checks []runner.CheckResult
-	Pass   int
-	Fail   int
-	Error  int
-	Waived int
+	Name          string
+	Checks        []runner.CheckResult
+	Pass          int
+	Fail          int
+	Error         int
+	Waived        int
+	NotApplicable int
 }
 
 type view struct {
@@ -83,6 +93,8 @@ func WriteHTML(w io.Writer, rep *runner.Report) error {
 			s.Error++
 		case runner.StatusWaived:
 			s.Waived++
+		case runner.StatusNotApplicable:
+			s.NotApplicable++
 		}
 	}
 	return page.Execute(w, v)

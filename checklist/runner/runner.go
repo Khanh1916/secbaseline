@@ -346,7 +346,7 @@ func applyWaivers(rep *Report, pol *policy.Policy, now time.Time) {
 		case c.Status == StatusFail:
 			c.Status = StatusWaived
 			c.Waiver = &Waiver{Reason: w.Reason, ApprovedBy: w.ApprovedBy, Expires: w.Expires, Ticket: w.Ticket}
-		case c.Status == StatusPass:
+		case c.Status == StatusPass, c.Status == StatusNotApplicable:
 			rep.Policy.UnusedWaivers = append(rep.Policy.UnusedWaivers, note)
 		}
 	}

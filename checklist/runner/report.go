@@ -19,6 +19,9 @@ const (
 	StatusSkipped = "skipped"
 	// StatusWaived is a failing check covered by an active waiver in the run's policy.
 	StatusWaived = "waived"
+	// StatusNotApplicable is a check whose control does not apply to the host
+	// (an "NA: <reason>" verdict), such as TCP Wrappers on a release without it.
+	StatusNotApplicable = "not_applicable"
 )
 
 type Report struct {
@@ -115,13 +118,18 @@ type Summary struct {
 	Error int `json:"error"`
 	// Waived counts failing checks covered by a waiver; like errors they are excluded from the score.
 	Waived int `json:"waived"`
-	// Score is pass / (pass + fail) as a percentage; errors and waived checks are excluded.
-	// It is 0 when no check passed or failed; see HasScore.
+	// NotApplicable counts checks whose control does not apply to the host; they
+	// are excluded from the score.
+	NotApplicable int `json:"not_applicable"`
+	// Score is pass / (pass + fail) as a percentage; errors, waived and
+	// not-applicable checks are excluded. It is 0 when no check passed or failed;
+	// see HasScore.
 	Score float64 `json:"score"`
 }
 
 // HasScore reports whether any check passed or failed. A report with only
-// collectors, errors or waived checks has no score, rather than a score of 0.
+// collectors, errors, waived or not-applicable checks has no score, rather
+// than a score of 0.
 func (s Summary) HasScore() bool { return s.Pass+s.Fail > 0 }
 
 type CheckResult struct {
@@ -168,6 +176,8 @@ func summarize(checks []CheckResult) Summary {
 			s.Fail++
 		case StatusWaived:
 			s.Waived++
+		case StatusNotApplicable:
+			s.NotApplicable++
 		default:
 			s.Error++
 		}

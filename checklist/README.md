@@ -122,10 +122,13 @@ validates every file in `policies/`.
 }
 ```
 
-- Check `status`: `pass`, `fail`, `waived` (with a `waiver` object) or `error` (errors keep raw
-  `output` and `stderr`). Collector
-  `status`: `ok`, `error` or `skipped`.
-- `score` is `pass / (pass + fail)` as a percentage; errors and waived checks are excluded. When
+- Check `status`: `pass`, `fail`, `not_applicable` (an `NA:` verdict: the control cannot apply to
+  this host), `waived` (with a `waiver` object) or `error` (errors keep raw `output` and
+  `stderr`). `summary` counts each one; `not_applicable` was added in 0.8.0 without a schema
+  change, so older readers see it as an unknown status. Collector `status`: `ok`, `error` or
+  `skipped`.
+- `score` is `pass / (pass + fail)` as a percentage; errors, waived and not-applicable checks are
+  excluded. When
   no check passed or failed (`pass + fail` is 0, e.g. a collector-only run) the report has no
   score: `score` is 0, and the run summary, HTML report and dashboard show `n/a` instead of 0%.
 - Network reports add `target`: the configuration path, its SHA-256 and the device hostname.
@@ -142,8 +145,8 @@ validates every file in `policies/`.
 | Format | Use | Mapping |
 |---|---|---|
 | HTML | People | Self-contained page with score, filters and details |
-| SARIF 2.1.0 | GitHub code scanning and other SARIF consumers | One rule per control; `fail` is an `error` result, `error` a `warning`, `waived` a suppressed result. Locations point at the check script; a stable fingerprint per platform, host and control deduplicates alerts across runs. |
-| JUnit XML | CI test views (GitLab, Jenkins, Azure DevOps) | One test case per check; `fail` is a failure, `error` an error, `waived` skipped |
+| SARIF 2.1.0 | GitHub code scanning and other SARIF consumers | One rule per control; `fail` is an `error` result, `error` a `warning`, `waived` a suppressed result; `pass` and `not_applicable` produce no result. Locations point at the check script; a stable fingerprint per platform, host and control deduplicates alerts across runs. |
+| JUnit XML | CI test views (GitLab, Jenkins, Azure DevOps) | One test case per check; `fail` is a failure, `error` an error, `waived` and `not_applicable` skipped |
 | CSV | Spreadsheets and auditors | One row per check, including waiver fields |
 
 Upload to GitHub code scanning, for example:

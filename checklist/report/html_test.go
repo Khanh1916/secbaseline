@@ -33,6 +33,26 @@ func TestWriteHTML(t *testing.T) {
 	}
 }
 
+func TestWriteHTMLNotApplicable(t *testing.T) {
+	rep := sampleReport()
+	var b strings.Builder
+	if err := WriteHTML(&b, rep); err != nil {
+		t.Fatal(err)
+	}
+	html := b.String()
+	for _, want := range []string{
+		`<span class="pill not_applicable">N/A</span>`,
+		`<div class="l">Not applicable</div>`,
+		`data-filter="not_applicable"`,
+		"has-not_applicable",
+		"TCP Wrappers does not exist on this release",
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("HTML missing %q", want)
+		}
+	}
+}
+
 func TestWriteHTMLWithoutScore(t *testing.T) {
 	rep := &runner.Report{
 		SchemaVersion: runner.SchemaVersion,

@@ -50,6 +50,10 @@ var notCovered = map[string]string{
 	"linux.time.clock_synchronized":         "needs systemd-timedated and a synchronized clock",
 }
 
+// caseVerdicts maps the prefix of a host case's file name to the status its
+// check must report: na- is for a state in which the control does not apply.
+var caseVerdicts = map[string]string{"pass": StatusPass, "fail": StatusFail, "na": StatusNotApplicable}
+
 // caseFile is one setup script and the check it is run against.
 type caseFile struct {
 	key, id, path, want string
@@ -77,9 +81,10 @@ func hostCases(cat *catalog.Catalog, platform string) (map[string][]caseFile, er
 		}
 		for _, f := range files {
 			name := filepath.Base(f)
-			want, _, _ := strings.Cut(name, "-")
-			if want != StatusPass && want != StatusFail {
-				return nil, fmt.Errorf("%s: case name must start with pass- or fail-", filepath.Join(dir, name))
+			prefix, _, _ := strings.Cut(name, "-")
+			want, ok := caseVerdicts[prefix]
+			if !ok {
+				return nil, fmt.Errorf("%s: case name must start with pass-, fail- or na-", filepath.Join(dir, name))
 			}
 			out[it.Key] = append(out[it.Key], caseFile{
 				key: it.Key, id: id, want: want,

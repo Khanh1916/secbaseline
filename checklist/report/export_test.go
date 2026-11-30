@@ -20,13 +20,15 @@ func sampleReport() *runner.Report {
 		StartedAt:     time.Date(2026, 10, 27, 8, 0, 0, 0, time.UTC),
 		FinishedAt:    time.Date(2026, 10, 27, 8, 0, 2, 0, time.UTC),
 		DurationMS:    2000,
-		Summary:       runner.Summary{Total: 4, Pass: 1, Fail: 1, Error: 1, Waived: 1, Score: 50},
+		Summary:       runner.Summary{Total: 5, Pass: 1, Fail: 1, Error: 1, Waived: 1, NotApplicable: 1, Score: 50},
 		Checks: []runner.CheckResult{
 			{Key: "linux.ssh.a", ID: "1075", Title: "Ensure A", Section: "ssh", Status: runner.StatusPass, DurationMS: 5},
 			{Key: "linux.ssh.b", ID: "1076", Title: "Ensure B", Section: "ssh", Status: runner.StatusFail, Message: "B is off", Details: []string{"x=1"}, ExitCode: 1},
 			{Key: "linux.auth.c", ID: "1085", Title: "Ensure C", Section: "auth", Status: runner.StatusError, Error: "timed out", ExitCode: -1},
 			{Key: "linux.filesystem.d", ID: "1004", Title: "Ensure D", Section: "filesystem", Status: runner.StatusWaived, Message: "no /tmp",
 				Waiver: &runner.Waiver{Reason: "single-partition cloud image", ApprovedBy: "secteam", Expires: "2027-06-30"}},
+			{Key: "linux.tcp_wrappers.e", ID: "1063", Title: "Ensure E", Section: "tcp_wrappers", Status: runner.StatusNotApplicable,
+				Message: "TCP Wrappers does not exist on this release"},
 		},
 	}
 }
@@ -58,7 +60,8 @@ func TestSARIF(t *testing.T) {
 		t.Fatal(err)
 	}
 	run := doc.Runs[0]
-	if doc.Version != "2.1.0" || len(run.Tool.Driver.Rules) != 4 || len(run.Results) != 3 {
+	// The passing and the not-applicable check produce no result.
+	if doc.Version != "2.1.0" || len(run.Tool.Driver.Rules) != 5 || len(run.Results) != 3 {
 		t.Fatalf("version %s, %d rules, %d results", doc.Version, len(run.Tool.Driver.Rules), len(run.Results))
 	}
 	fail, errored, waived := run.Results[0], run.Results[1], run.Results[2]
@@ -109,11 +112,14 @@ func TestJUnit(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := doc.Suites[0]
-	if doc.Tests != 4 || s.Failures != 1 || s.Errors != 1 || s.Skipped != 1 || s.Name != "ubuntu web01" {
+	if doc.Tests != 5 || s.Failures != 1 || s.Errors != 1 || s.Skipped != 2 || s.Name != "ubuntu web01" {
 		t.Fatalf("suite = %+v", s)
 	}
 	if s.Cases[1].Failure == nil || s.Cases[1].Failure.Message != "B is off" || s.Cases[3].Skipped == nil {
 		t.Errorf("cases = %+v", s.Cases)
+	}
+	if na := s.Cases[4].Skipped; na == nil || na.Message != "not applicable: TCP Wrappers does not exist on this release" {
+		t.Errorf("not applicable case = %+v", s.Cases[4])
 	}
 }
 
@@ -126,7 +132,8 @@ func TestCSV(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(rows) != 5 || rows[0][0] != "platform" || rows[4][6] != "waived" || rows[4][9] != "single-partition cloud image" {
+	if len(rows) != 6 || rows[0][0] != "platform" || rows[4][6] != "waived" || rows[4][9] != "single-partition cloud image" ||
+		rows[5][6] != "not_applicable" {
 		t.Fatalf("rows = %v", rows)
 	}
 }

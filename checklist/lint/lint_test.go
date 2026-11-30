@@ -40,10 +40,16 @@ controls:
   - {key: linux.a.missing, title: Missing, ids: {ubuntu: 3}}
   - {key: network.n, title: Net, ids: {iosxe: 7}}
   - {key: network.m, title: Net2, ids: {iosxe: 8}}
+  - {key: linux.a.na, title: Not applicable, ids: {ubuntu: 4}}
+  - {key: linux.a.na_fail, title: Not applicable with exit 1, ids: {ubuntu: 5}}
+  - {key: network.k, title: Net3, ids: {iosxe: 10}}
 `)
 	write("ubuntu/1.sh", "#!/bin/bash\nif true; then\n  echo \"PASS: fine\"\n  exit 0\nfi\necho \"FAIL: not fine\"\nexit 1\n")
 	write("ubuntu/2.sh", "\n#!/bin/bash\necho \"progress\"\necho \"FAIL: wrong code\"\nexit 0\nexit 2\n")
 	write("ubuntu/9.sh", "#!/bin/bash\necho \"PASS: orphan\"\nexit 0\n")
+	write("ubuntu/4.sh", "#!/bin/bash\nif true; then\n  echo \"NA: no such service here\"\n  exit 0\nfi\necho \"PASS: fine\"\nexit 0\n")
+	write("ubuntu/5.sh", "#!/bin/bash\necho \"NA: no such service here\"\nexit 1\n")
+	write("iosxe/10.sh", "#!/bin/bash\necho \"NAME\" >&2\necho \"NA\"\nexit 0\n")
 	write("iosxe/7.sh", "#!/bin/bash\necho \"FAILED\"\nexit 1\n")
 	write("iosxe/8.sh", "#!/bin/bash\nif [ ! -f \"$1\" ]; then\n  echo \"Usage: $0 <config>\"\n  exit 1\nfi\necho \"Error: x\" >&2\necho \"PASS\"\nexit 0\n")
 
@@ -58,7 +64,9 @@ controls:
 	joined := strings.Join(got, "\n")
 	for _, want := range []string{
 		"ubuntu/2.sh:1: first line must be a shebang",
-		"ubuntu/2.sh:3: output must start with PASS:, FAIL: or INFO:",
+		"ubuntu/2.sh:3: output must start with PASS:, FAIL:, NA: or INFO:",
+		"ubuntu/5.sh:2: NA: line followed by exit 1",
+		`iosxe/10.sh:3: network verdicts are exactly "PASS" or "FAIL"`,
 		"ubuntu/2.sh:4: FAIL: line followed by exit 0",
 		"ubuntu/2.sh:6: exit code must be 0 or 1",
 		"linux.a.missing: script ubuntu/3.sh not found",
@@ -70,7 +78,8 @@ controls:
 			t.Errorf("missing problem %q in:\n%s", want, joined)
 		}
 	}
-	if strings.Contains(joined, "ubuntu/1.sh") || strings.Contains(joined, "iosxe/8.sh:6") {
+	if strings.Contains(joined, "ubuntu/1.sh") || strings.Contains(joined, "ubuntu/4.sh") ||
+		strings.Contains(joined, "iosxe/8.sh:6") || strings.Contains(joined, "iosxe/10.sh:2") {
 		t.Errorf("clean line reported:\n%s", joined)
 	}
 }

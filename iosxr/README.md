@@ -1,6 +1,6 @@
 # Cisco IOS XR checks
 
-Offline configuration audit for Cisco IOS XR, IDs `9001–9015`. The checks never connect to a device:
+Offline configuration audit for Cisco IOS XR, IDs `9001–9018`. The checks never connect to a device:
 each one reads a saved configuration file (`show running-config`) and prints exactly `PASS` or `FAIL`,
 exiting `0` or `1` to match.
 
@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (14)
+### Controls (17)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -63,5 +63,8 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 | [9013](9013.sh) | Ensure logs are sent to central syslog/SIEM servers | `network.central_logging` |
 | [9014](9014.sh) | Ensure failed login attempts are limited | `network.login_attempts_limited` |
 | [9015](9015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
+| [9016](9016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
+| [9017](9017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
+| [9018](9018.sh) | Ensure log and debug messages carry date and time timestamps | `network.logging_timestamps` |
 
 <!-- END GENERATED -->

@@ -1,6 +1,6 @@
 # Cisco NX-OS checks
 
-Offline configuration audit for Cisco NX-OS, IDs `10001–10015`. The checks never connect to a device:
+Offline configuration audit for Cisco NX-OS, IDs `10001–10017`. The checks never connect to a device:
 each one reads a saved configuration file (`show running-config`) and prints exactly `PASS` or `FAIL`,
 exiting `0` or `1` to match.
 
@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (14)
+### Controls (16)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -63,5 +63,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 | [10013](10013.sh) | Ensure logs are sent to central syslog/SIEM servers | `network.central_logging` |
 | [10014](10014.sh) | Ensure failed login attempts are limited | `network.login_attempts_limited` |
 | [10015](10015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
+| [10016](10016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
+| [10017](10017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
 
 <!-- END GENERATED -->

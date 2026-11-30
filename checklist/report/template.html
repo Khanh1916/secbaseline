@@ -86,6 +86,7 @@ footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
   <div>Started <b>{{when .StartedAt}}</b></div>
   <div>Duration <b>{{duration .DurationMS}}</b></div>
   {{with .Policy}}<div>Policy <b>{{.Name}}</b>{{if .Excluded}} ({{.Excluded}} control{{if ne .Excluded 1}}s{{end}} excluded){{end}}</div>{{end}}
+  {{with .Platform.Benchmark}}<div>Benchmark <b>{{.}}</b></div>{{end}}
 </div>
 
 <div class="summary">
@@ -122,7 +123,7 @@ footer, .meta b, .ctitle, .msg, .key { overflow-wrap: anywhere; }
         {{if .Message}}<div class="msg">{{.Message}}</div>{{end}}
         {{if .Error}}<div class="msg">{{.Error}}</div>{{end}}
         {{with .Waiver}}<div class="waiver">Waived: {{.Reason}}{{if .ApprovedBy}} · approved by {{.ApprovedBy}}{{end}}{{if .Expires}} · until {{.Expires}}{{end}}{{if .Ticket}} · {{.Ticket}}{{end}}</div>{{end}}
-        <div class="key">{{.Key}}</div>
+        <div class="key">{{.Key}}{{with .CIS}} · CIS {{join . ", "}}{{end}}</div>
         {{if or .Details .Output .Stderr}}
         <details><summary>Details</summary>
           {{if .Details}}<pre>{{range .Details}}{{.}}

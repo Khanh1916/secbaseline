@@ -43,6 +43,40 @@ type Item struct {
 	Title string         `yaml:"title"`
 	Needs string         `yaml:"needs"`
 	IDs   map[string]int `yaml:"ids"`
+	// CIS maps a benchmark key (see Catalog.Benchmarks) to the recommendations
+	// of that benchmark the control checks, e.g. {cis_rhel9: [5.1.20]}.
+	CIS map[string]Refs `yaml:"cis"`
+}
+
+// Refs are recommendation numbers of a benchmark, such as "5.1.20". In the
+// catalog they are written as one number or as a list, and kept as written
+// (1.10 stays "1.10").
+type Refs []string
+
+func (r *Refs) UnmarshalYAML(n *yaml.Node) error {
+	switch n.Kind {
+	case yaml.ScalarNode:
+		*r = Refs{n.Value}
+	case yaml.SequenceNode:
+		out := make(Refs, 0, len(n.Content))
+		for _, c := range n.Content {
+			if c.Kind != yaml.ScalarNode {
+				return fmt.Errorf("line %d: a recommendation number must be a scalar", c.Line)
+			}
+			out = append(out, c.Value)
+		}
+		*r = out
+	default:
+		return fmt.Errorf("line %d: recommendations must be a number or a list of numbers", n.Line)
+	}
+	return nil
+}
+
+// Benchmark is a published benchmark that controls reference, such as a CIS
+// benchmark, and the platforms whose reports cite it.
+type Benchmark struct {
+	Title     string   `yaml:"title"`
+	Platforms []string `yaml:"platforms"`
 }
 
 // Section is the middle part of a three-part key ("linux.ssh.x" -> "ssh"),
@@ -56,10 +90,11 @@ func (it Item) Section() string {
 }
 
 type Catalog struct {
-	Version    int                 `yaml:"version"`
-	Platforms  map[string]Platform `yaml:"platforms"`
-	Controls   []Item              `yaml:"controls"`
-	Collectors []Item              `yaml:"collectors"`
+	Version    int                  `yaml:"version"`
+	Platforms  map[string]Platform  `yaml:"platforms"`
+	Benchmarks map[string]Benchmark `yaml:"benchmarks"`
+	Controls   []Item               `yaml:"controls"`
+	Collectors []Item               `yaml:"collectors"`
 
 	// Root is the directory that holds the catalog and the platform directories.
 	Root string `yaml:"-"`
@@ -136,6 +171,32 @@ func (c *Catalog) HasKey(key string) bool {
 		}
 	}
 	return false
+}
+
+// BenchmarkFor returns the key of the benchmark a platform's reports cite, or
+// "" when no benchmark lists the platform.
+func (c *Catalog) BenchmarkFor(platform string) string {
+	keys := make([]string, 0, len(c.Benchmarks))
+	for k := range c.Benchmarks {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	for _, k := range keys {
+		if slices.Contains(c.Benchmarks[k].Platforms, platform) {
+			return k
+		}
+	}
+	return ""
+}
+
+// CISFor returns the recommendations of the platform's benchmark that a
+// control checks: none when the platform cites no benchmark or the benchmark
+// has no matching recommendation.
+func (c *Catalog) CISFor(it Item, platform string) []string {
+	if k := c.BenchmarkFor(platform); k != "" {
+		return it.CIS[k]
+	}
+	return nil
 }
 
 // ScriptPath is the absolute path of the script for a control on a platform.

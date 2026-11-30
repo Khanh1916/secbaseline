@@ -90,10 +90,32 @@ func (l *linter) catalog() {
 		}
 	}
 
+	cites := map[string]string{} // platform -> benchmark
+	for _, name := range sortedKeys(c.Benchmarks) {
+		b := c.Benchmarks[name]
+		if b.Title == "" {
+			l.add(file, 0, "benchmark %s: missing title", name)
+		}
+		if len(b.Platforms) == 0 {
+			l.add(file, 0, "benchmark %s: no platforms", name)
+		}
+		for _, p := range b.Platforms {
+			switch _, ok := c.Platforms[p]; {
+			case !ok:
+				l.add(file, 0, "benchmark %s: unknown platform %q", name, p)
+			case cites[p] != "":
+				l.add(file, 0, "platform %s cites two benchmarks: %s and %s", p, cites[p], name)
+			default:
+				cites[p] = name
+			}
+		}
+	}
+
 	keys := map[string]bool{}
 	used := map[string][]string{} // "platform/id" -> keys
 	for _, it := range c.Controls {
 		l.item(file, it, keys)
+		l.cis(file, it)
 		for platform, id := range it.IDs {
 			if _, ok := c.Platforms[platform]; !ok {
 				continue
@@ -134,6 +156,41 @@ func (l *linter) catalog() {
 			}
 		}
 	}
+}
+
+var recommendation = regexp.MustCompile(`^[0-9]+(\.[0-9]+)+$`)
+
+// cis checks a control's benchmark references: a known benchmark that one of
+// the control's platforms cites, and recommendation numbers such as 5.1.20.
+func (l *linter) cis(file string, it catalog.Item) {
+	for _, name := range sortedKeys(it.CIS) {
+		b, ok := l.cat.Benchmarks[name]
+		if !ok {
+			l.add(file, 0, "%s: cis: unknown benchmark %q", it.Key, name)
+			continue
+		}
+		if !slices.ContainsFunc(b.Platforms, func(p string) bool { _, ok := it.IDs[p]; return ok }) {
+			l.add(file, 0, "%s: cis: none of the platforms of %s has this control", it.Key, name)
+		}
+		refs := it.CIS[name]
+		if len(refs) == 0 {
+			l.add(file, 0, "%s: cis: no recommendation for %s", it.Key, name)
+		}
+		for _, r := range refs {
+			if !recommendation.MatchString(r) {
+				l.add(file, 0, "%s: cis: %q is not a recommendation number like 5.1.20", it.Key, r)
+			}
+		}
+	}
+}
+
+func sortedKeys[V any](m map[string]V) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	return keys
 }
 
 func (l *linter) item(file string, it catalog.Item, keys map[string]bool) {

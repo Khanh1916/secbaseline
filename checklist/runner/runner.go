@@ -62,6 +62,9 @@ func Run(ctx context.Context, cat *catalog.Catalog, opts Options) (*Report, erro
 		StartedAt:     time.Now().UTC(),
 		Only:          slices.Clone(opts.Only),
 	}
+	if b := cat.BenchmarkFor(opts.Platform); b != "" {
+		rep.Platform.Benchmark = cat.Benchmarks[b].Title
+	}
 
 	switch {
 	case p.Kind == catalog.KindNetwork && opts.Config == "":
@@ -147,7 +150,8 @@ func selectItems(items []catalog.Item, prefixes []string) []catalog.Item {
 
 func runCheck(ctx context.Context, cat *catalog.Catalog, p catalog.Platform, it catalog.Item, opts Options) CheckResult {
 	id := it.IDs[opts.Platform]
-	r := CheckResult{Key: it.Key, ID: strconv.Itoa(id), Title: it.Title, Section: it.Section(), ExitCode: -1}
+	r := CheckResult{Key: it.Key, ID: strconv.Itoa(id), Title: it.Title, Section: it.Section(), ExitCode: -1,
+		CIS: slices.Clone(cat.CISFor(it, opts.Platform))}
 	path := cat.ScriptPath(opts.Platform, id)
 	if _, err := os.Stat(path); err != nil {
 		r.Status, r.Error = StatusError, "script not found: "+filepath.Base(path)

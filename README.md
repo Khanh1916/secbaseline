@@ -7,7 +7,7 @@
 [![CI](https://github.com/Khanh1916/secbaseline/actions/workflows/ci.yml/badge.svg)](https://github.com/Khanh1916/secbaseline/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Khanh1916/secbaseline?style=flat-square)](https://github.com/Khanh1916/secbaseline/releases/latest)
 [![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white)](checklist/go.mod)
-[![Controls](https://img.shields.io/badge/controls-209-blueviolet?style=flat-square)](controls.yaml)
+[![Controls](https://img.shields.io/badge/controls-214-blueviolet?style=flat-square)](controls.yaml)
 [![Platforms](https://img.shields.io/badge/platforms-12-007ACC?style=flat-square)](#coverage)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
@@ -25,7 +25,7 @@
 
 ## Features
 
-- **209 CIS-style controls on 12 platforms**: Ubuntu, Debian, RHEL, Rocky Linux, CentOS, SUSE,
+- **214 CIS-style controls on 12 platforms**: Ubuntu, Debian, RHEL, Rocky Linux, CentOS, SUSE,
   Oracle Linux, Windows, Cisco IOS XE / IOS XR / NX-OS and Juniper Junos.
 - **CIS references**: reports and the platform READMEs give each check the recommendation numbers
   of the platform's CIS benchmark: RHEL 9 v2.0.0 (also cited by Rocky Linux, CentOS and Oracle
@@ -58,10 +58,10 @@
 | SUSE Linux Enterprise / openSUSE | [`suse/`](suse) | 127 | `200`–`290`, `301`–`336` |
 | Oracle Linux | [`oraclelinux/`](oraclelinux) | 127 | `100`–`190`, `6101`–`6136` |
 | Windows | [`windows/`](windows) | 68 | `4001`–`4026`, `4037`–`4078` |
-| Cisco IOS XE | [`iosxe/`](iosxe) | 14 | `7001`–`7015` |
-| Juniper Junos | [`junos/`](junos) | 14 | `8001`–`8015` |
-| Cisco IOS XR | [`iosxr/`](iosxr) | 14 | `9001`–`9015` |
-| Cisco NX-OS | [`nxos/`](nxos) | 14 | `10001`–`10015` |
+| Cisco IOS XE | [`iosxe/`](iosxe) | 19 | `7001`–`7020` |
+| Juniper Junos | [`junos/`](junos) | 16 | `8001`–`8017` |
+| Cisco IOS XR | [`iosxr/`](iosxr) | 17 | `9001`–`9018` |
+| Cisco NX-OS | [`nxos/`](nxos) | 16 | `10001`–`10017` |
 
 Linux controls cover mounts and filesystems, kernel hardening, SELinux, banners, time sync,
 unneeded services, network parameters, firewall, SSH (options, algorithms, host keys), logging,
@@ -69,6 +69,9 @@ auditd, PAM, password policy, local accounts, account file permissions, sudo and
 Windows controls cover password and lockout policy, audit policy, SMB, RDP, firewall, UAC,
 credential protection (WDigest, LSA, NTLMv2, LM hashes), anonymous access, AutoPlay, WinRM, PowerShell
 and process command-line logging, and BitLocker.
+Network controls cover hostname, banners, timeouts, management access, unused services, console
+and central AAA, accounting, NTP with authentication, SNMP, SSH, password storage, central logging,
+timestamps, login attempts and configuration backups (TCP keepalives and source routing on IOS XE).
 Each directory's README lists its controls; [`controls.yaml`](controls.yaml) is the full catalog.
 
 ## Quick start

@@ -1,6 +1,6 @@
 # Windows checks
 
-Security baseline checks for Microsoft Windows, IDs `4001–4026` and `4037–4054`. Inventory collectors `4027–4036`
+Security baseline checks for Microsoft Windows, IDs `4001–4026` and `4037–4078`. Inventory collectors `4027–4036`
 are served by the Go binary (`checklist <id>`), not by scripts here.
 
 Each PowerShell script runs on the target host with no arguments, prints exactly one
@@ -45,7 +45,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File windows\4001.ps1; "exit=$LAS
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (44)
+### Controls (68)
 
 CIS: recommendation numbers in the CIS Microsoft Windows Server 2022 Benchmark v4.0.0.
 
@@ -95,6 +95,30 @@ CIS: recommendation numbers in the CIS Microsoft Windows Server 2022 Benchmark v
 | [4052](4052.ps1) | Ensure BitLocker protects the operating system drive |  | `windows.encryption.bitlocker_os_drive` |
 | [4053](4053.ps1) | Ensure the built-in Administrator account is renamed | 2.3.1.3 | `windows.accounts.administrator_renamed` |
 | [4054](4054.ps1) | Ensure the machine inactivity limit is 900 seconds or less | 2.3.7.3 | `windows.session.inactivity_limit` |
+| [4055](4055.ps1) | Ensure the SMB client requires message signing | 2.3.8.1 | `windows.network.smb_client_signing_required` |
+| [4056](4056.ps1) | Ensure LAN Manager hashes are not stored | 2.3.11.5 | `windows.credentials.lm_hash_not_stored` |
+| [4057](4057.ps1) | Ensure anonymous access to named pipes and shares is restricted | 2.3.10.10 | `windows.network.null_session_shares_restricted` |
+| [4058](4058.ps1) | Ensure Everyone permissions do not apply to anonymous users | 2.3.10.5 | `windows.network.everyone_excludes_anonymous` |
+| [4059](4059.ps1) | Ensure insecure guest logons to SMB servers are disabled | 18.6.8.1 | `windows.network.insecure_guest_logons_disabled` |
+| [4060](4060.ps1) | Ensure the SMBv1 client driver is disabled | 18.4.2 | `windows.network.smb1_client_disabled` |
+| [4061](4061.ps1) | Ensure accounts with blank passwords can log on only at the console | 2.3.1.2 | `windows.accounts.blank_password_console_only` |
+| [4062](4062.ps1) | Ensure UAC prompts on the secure desktop | 2.3.17.7 | `windows.uac.secure_desktop` |
+| [4063](4063.ps1) | Ensure UAC automatically denies elevation requests from standard users | 2.3.17.3 | `windows.uac.standard_user_elevation_denied` |
+| [4064](4064.ps1) | Ensure Admin Approval Mode is on for the built-in Administrator | 2.3.17.1 | `windows.uac.builtin_admin_approval_mode` |
+| [4065](4065.ps1) | Ensure process creation events include the command line | 18.9.3.1 | `windows.logging.process_command_line` |
+| [4066](4066.ps1) | Ensure Remote Desktop always prompts for a password | 18.10.57.3.9.1 | `windows.remote.rdp_always_prompt_password` |
+| [4067](4067.ps1) | Ensure the Remote Desktop client cannot save passwords | 18.10.57.2.2 | `windows.remote.rdp_password_saving_disabled` |
+| [4068](4068.ps1) | Ensure the WinRM service does not allow Basic authentication | 18.10.89.2.1 | `windows.remote.winrm_basic_auth_disabled` |
+| [4069](4069.ps1) | Ensure maximum password age is 365 days or less, but not 0 | 1.1.2 | `windows.password.max_age` |
+| [4070](4070.ps1) | Ensure minimum password age is 1 day or more | 1.1.3 | `windows.password.min_age` |
+| [4071](4071.ps1) | Ensure the account lockout counter resets after 15 minutes or more | 1.2.4 | `windows.lockout.reset_counter` |
+| [4072](4072.ps1) | Ensure 'Credential Validation' auditing includes Success and Failure | 17.1.1 | `windows.audit.credential_validation` |
+| [4073](4073.ps1) | Ensure 'User Account Management' auditing includes Success and Failure | 17.2.6 | `windows.audit.user_account_management` |
+| [4074](4074.ps1) | Ensure 'Logon' auditing includes Success and Failure | 17.5.4 | `windows.audit.logon` |
+| [4075](4075.ps1) | Ensure 'Group Membership' auditing includes Success | 17.5.2 | `windows.audit.group_membership` |
+| [4076](4076.ps1) | Ensure 'Security State Change' auditing includes Success | 17.9.3 | `windows.audit.security_state_change` |
+| [4077](4077.ps1) | Ensure 'Security System Extension' auditing includes Success | 17.9.4 | `windows.audit.security_system_extension` |
+| [4078](4078.ps1) | Ensure 'System Integrity' auditing includes Success and Failure | 17.9.5 | `windows.audit.system_integrity` |
 
 ### Inventory collectors (10)
 

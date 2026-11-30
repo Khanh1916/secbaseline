@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (16)
+### Controls (18)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -65,5 +65,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 | [8015](8015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
 | [8016](8016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
 | [8017](8017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
+| [8022](8022.sh) | Ensure LLDP is disabled | `network.lldp_disabled` |
+| [8023](8023.sh) | Ensure unicast reverse path forwarding (uRPF) verifies source addresses | `network.urpf_enabled` |
 
 <!-- END GENERATED -->

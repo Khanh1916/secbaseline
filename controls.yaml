@@ -546,6 +546,50 @@ controls:
     title: Ensure access to the su command is restricted to an empty group
     ids: {ubuntu: 1136, debian: 11136, redhat: 2137, rocky: 3137, centos: 5137, suse: 336, oraclelinux: 6136}
     cis: {cis_rhel9: 5.2.7, cis_ubuntu2404: 5.2.7, cis_debian12: 5.2.7}
+  - key: linux.cron.cron_enabled
+    title: Ensure the cron daemon is enabled and active
+    ids: {ubuntu: 1137, debian: 11137, redhat: 2138, rocky: 3138, centos: 5138, suse: 337, oraclelinux: 6137}
+    cis: {cis_rhel9: 2.4.1.1, cis_ubuntu2404: 2.4.1.1, cis_debian12: 2.4.1.1}
+  - key: linux.cron.crontab_perms
+    title: Ensure permissions on /etc/crontab are configured
+    ids: {ubuntu: 1138, debian: 11138, redhat: 2139, rocky: 3139, centos: 5139, suse: 338, oraclelinux: 6138}
+    cis: {cis_rhel9: 2.4.1.2, cis_ubuntu2404: 2.4.1.2, cis_debian12: 2.4.1.2}
+  - key: linux.cron.cron_hourly_perms
+    title: Ensure permissions on /etc/cron.hourly are configured
+    ids: {ubuntu: 1139, debian: 11139, redhat: 2140, rocky: 3140, centos: 5140, suse: 339, oraclelinux: 6139}
+    cis: {cis_rhel9: 2.4.1.3, cis_ubuntu2404: 2.4.1.3, cis_debian12: 2.4.1.3}
+  - key: linux.cron.cron_daily_perms
+    title: Ensure permissions on /etc/cron.daily are configured
+    ids: {ubuntu: 1140, debian: 11140, redhat: 2141, rocky: 3141, centos: 5141, suse: 340, oraclelinux: 6140}
+    cis: {cis_rhel9: 2.4.1.4, cis_ubuntu2404: 2.4.1.4, cis_debian12: 2.4.1.4}
+  - key: linux.cron.cron_weekly_perms
+    title: Ensure permissions on /etc/cron.weekly are configured
+    ids: {ubuntu: 1141, debian: 11141, redhat: 2142, rocky: 3142, centos: 5142, suse: 341, oraclelinux: 6141}
+    cis: {cis_rhel9: 2.4.1.5, cis_ubuntu2404: 2.4.1.5, cis_debian12: 2.4.1.5}
+  - key: linux.cron.cron_monthly_perms
+    title: Ensure permissions on /etc/cron.monthly are configured
+    ids: {ubuntu: 1142, debian: 11142, redhat: 2143, rocky: 3143, centos: 5143, suse: 342, oraclelinux: 6142}
+    cis: {cis_rhel9: 2.4.1.6, cis_ubuntu2404: 2.4.1.6, cis_debian12: 2.4.1.6}
+  - key: linux.cron.cron_d_perms
+    title: Ensure permissions on /etc/cron.d are configured
+    ids: {ubuntu: 1143, debian: 11143, redhat: 2144, rocky: 3144, centos: 5144, suse: 343, oraclelinux: 6143}
+    cis: {cis_rhel9: 2.4.1.7, cis_ubuntu2404: 2.4.1.7, cis_debian12: 2.4.1.7}
+  - key: linux.cron.cron_restricted
+    title: Ensure crontab is restricted to authorized users
+    ids: {ubuntu: 1144, debian: 11144, redhat: 2145, rocky: 3145, centos: 5145, suse: 344, oraclelinux: 6144}
+    cis: {cis_rhel9: 2.4.1.8, cis_ubuntu2404: 2.4.1.8, cis_debian12: 2.4.1.8}
+  - key: linux.cron.at_restricted
+    title: Ensure at is restricted to authorized users
+    ids: {ubuntu: 1145, debian: 11145, redhat: 2146, rocky: 3146, centos: 5146, suse: 345, oraclelinux: 6145}
+    cis: {cis_rhel9: 2.4.2.1, cis_ubuntu2404: 2.4.2.1, cis_debian12: 2.4.2.1}
+  - key: linux.logging.journald_enabled
+    title: Ensure journald service is enabled and active
+    ids: {ubuntu: 1146, debian: 11146, redhat: 2147, rocky: 3147, centos: 5147, suse: 346, oraclelinux: 6146}
+    cis: {cis_rhel9: 6.2.1.1, cis_ubuntu2404: 6.1.1.1, cis_debian12: 6.1.1.1}
+  - key: linux.files.no_world_writable_files
+    title: Ensure no world-writable files exist
+    ids: {ubuntu: 1147, debian: 11147, redhat: 2148, rocky: 3148, centos: 5148, suse: 347, oraclelinux: 6147}
+    cis: {cis_rhel9: 7.1.11, cis_ubuntu2404: 7.1.11, cis_debian12: 7.1.11}
   - key: windows.password.min_length
     title: Ensure minimum password length is 8 or more characters
     ids: {windows: 4001}
@@ -815,6 +859,37 @@ controls:
     title: "Ensure 'System Integrity' auditing includes Success and Failure"
     ids: {windows: 4078}
     cis: {cis_windows2022: 17.9.5}
+  - key: windows.hardening.vbs_enabled
+    title: Ensure virtualization-based security is turned on and requires Secure Boot
+    ids: {windows: 4079}
+    cis: {cis_windows2022: [18.9.5.1, 18.9.5.2]}
+  - key: windows.hardening.memory_integrity
+    title: Ensure virtualization-based protection of code integrity (memory integrity) is turned on
+    ids: {windows: 4080}
+    cis: {cis_windows2022: 18.9.5.3}
+  - key: windows.credentials.credential_guard
+    title: Ensure Credential Guard is turned on
+    ids: {windows: 4081}
+    cis: {cis_windows2022: 18.9.5.5}
+  - key: windows.accounts.laps_backup
+    title: Ensure Windows LAPS backs up the local administrator password
+    ids: {windows: 4082}
+    cis: {cis_windows2022: 18.9.25.1}
+  - key: windows.accounts.laps_password_protection
+    title: Ensure Windows LAPS encrypts the password and enforces its maximum age
+    ids: {windows: 4083}
+    cis: {cis_windows2022: [18.9.25.2, 18.9.25.3]}
+  - key: windows.accounts.laps_password_settings
+    title: Ensure Windows LAPS passwords are complex, at least 15 characters long and at most 30 days old
+    ids: {windows: 4084}
+    cis: {cis_windows2022: [18.9.25.4, 18.9.25.5, 18.9.25.6]}
+  - key: windows.accounts.laps_post_authentication
+    title: Ensure Windows LAPS resets the password within 8 hours after it is used
+    ids: {windows: 4085}
+    cis: {cis_windows2022: [18.9.25.7, 18.9.25.8]}
+  - key: windows.hardening.powershell_v2_removed
+    title: Ensure the Windows PowerShell 2.0 feature is removed
+    ids: {windows: 4086}
   - key: network.hostname
     title: Ensure a non-default hostname is configured
     ids: {iosxe: 7001, junos: 8001, iosxr: 9001, nxos: 10001}
@@ -872,6 +947,15 @@ controls:
   - key: network.source_route_disabled
     title: Ensure IP source routing is disabled
     ids: {iosxe: 7020}
+  - key: network.cdp_disabled
+    title: Ensure CDP is disabled
+    ids: {iosxe: 7021, iosxr: 9021, nxos: 10021}
+  - key: network.lldp_disabled
+    title: Ensure LLDP is disabled
+    ids: {iosxe: 7022, junos: 8022, iosxr: 9022, nxos: 10022}
+  - key: network.urpf_enabled
+    title: Ensure unicast reverse path forwarding (uRPF) verifies source addresses
+    ids: {iosxe: 7023, junos: 8023, iosxr: 9023, nxos: 10023}
 
 collectors:
   - key: collect.ssh_keys

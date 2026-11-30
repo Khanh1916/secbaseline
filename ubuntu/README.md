@@ -31,7 +31,7 @@ sudo bash ubuntu/1001.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (126)
+### Controls (137)
 
 CIS: recommendation numbers in the CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.
 
@@ -163,6 +163,17 @@ CIS: recommendation numbers in the CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0.
 | [1134](1134.sh) | Ensure sudo commands use a pseudo-terminal | 5.2.2 | `linux.sudo.sudo_use_pty` |
 | [1135](1135.sh) | Ensure sudo has a log file | 5.2.3 | `linux.sudo.sudo_logfile` |
 | [1136](1136.sh) | Ensure access to the su command is restricted to an empty group | 5.2.7 | `linux.sudo.su_restricted` |
+| [1137](1137.sh) | Ensure the cron daemon is enabled and active | 2.4.1.1 | `linux.cron.cron_enabled` |
+| [1138](1138.sh) | Ensure permissions on /etc/crontab are configured | 2.4.1.2 | `linux.cron.crontab_perms` |
+| [1139](1139.sh) | Ensure permissions on /etc/cron.hourly are configured | 2.4.1.3 | `linux.cron.cron_hourly_perms` |
+| [1140](1140.sh) | Ensure permissions on /etc/cron.daily are configured | 2.4.1.4 | `linux.cron.cron_daily_perms` |
+| [1141](1141.sh) | Ensure permissions on /etc/cron.weekly are configured | 2.4.1.5 | `linux.cron.cron_weekly_perms` |
+| [1142](1142.sh) | Ensure permissions on /etc/cron.monthly are configured | 2.4.1.6 | `linux.cron.cron_monthly_perms` |
+| [1143](1143.sh) | Ensure permissions on /etc/cron.d are configured | 2.4.1.7 | `linux.cron.cron_d_perms` |
+| [1144](1144.sh) | Ensure crontab is restricted to authorized users | 2.4.1.8 | `linux.cron.cron_restricted` |
+| [1145](1145.sh) | Ensure at is restricted to authorized users | 2.4.2.1 | `linux.cron.at_restricted` |
+| [1146](1146.sh) | Ensure journald service is enabled and active | 6.1.1.1 | `linux.logging.journald_enabled` |
+| [1147](1147.sh) | Ensure no world-writable files exist | 7.1.11 | `linux.files.no_world_writable_files` |
 
 ### Inventory collectors (10)
 

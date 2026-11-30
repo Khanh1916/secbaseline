@@ -106,6 +106,45 @@ timesync_none() {
   done
 }
 
+# cron_install installs the distribution's cron daemon (cron on Debian and
+# Ubuntu, cronie elsewhere) and makes sure the system crontab and the cron
+# directories exist, whichever package of the distribution ships them.
+cron_install() {
+  if command -v apt-get >/dev/null; then
+    pkg_install cron
+  else
+    pkg_install cronie
+  fi
+  mkdir -p /etc/cron.hourly /etc/cron.daily /etc/cron.weekly /etc/cron.monthly /etc/cron.d
+  [ -e /etc/crontab ] || : >/etc/crontab
+}
+
+# cron_unit prints the unit of the installed cron daemon: crond.service on
+# Red Hat, cron.service on Debian, Ubuntu and SUSE.
+cron_unit() {
+  local u
+  for u in crond.service cron.service; do
+    if [ -e "/usr/lib/systemd/system/$u" ] || [ -e "/lib/systemd/system/$u" ]; then
+      echo "$u"
+      return 0
+    fi
+  done
+  echo "no cron unit found" >&2
+  return 1
+}
+
+# cron_remove removes every cron daemon the cron checks look for.
+cron_remove() {
+  pkg_remove cron cronie cronie-anacron
+  rm -f /usr/sbin/crond /usr/sbin/cron /sbin/crond /sbin/cron
+}
+
+# at_remove removes at and its daemon.
+at_remove() {
+  pkg_remove at
+  rm -f /usr/bin/at /usr/sbin/atd /bin/at /sbin/atd
+}
+
 # sshd_config_set replaces /etc/ssh/sshd_config with the given lines, keeping
 # the distribution's Include of sshd_config.d where it has one.
 sshd_config_set() {

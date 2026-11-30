@@ -29,7 +29,7 @@ sudo bash centos/5001.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (127)
+### Controls (138)
 
 CIS: recommendation numbers in the CIS Red Hat Enterprise Linux 9 Benchmark v2.0.0.
 
@@ -162,6 +162,17 @@ CIS: recommendation numbers in the CIS Red Hat Enterprise Linux 9 Benchmark v2.0
 | [5135](5135.sh) | Ensure sudo commands use a pseudo-terminal | 5.2.2 | `linux.sudo.sudo_use_pty` |
 | [5136](5136.sh) | Ensure sudo has a log file | 5.2.3 | `linux.sudo.sudo_logfile` |
 | [5137](5137.sh) | Ensure access to the su command is restricted to an empty group | 5.2.7 | `linux.sudo.su_restricted` |
+| [5138](5138.sh) | Ensure the cron daemon is enabled and active | 2.4.1.1 | `linux.cron.cron_enabled` |
+| [5139](5139.sh) | Ensure permissions on /etc/crontab are configured | 2.4.1.2 | `linux.cron.crontab_perms` |
+| [5140](5140.sh) | Ensure permissions on /etc/cron.hourly are configured | 2.4.1.3 | `linux.cron.cron_hourly_perms` |
+| [5141](5141.sh) | Ensure permissions on /etc/cron.daily are configured | 2.4.1.4 | `linux.cron.cron_daily_perms` |
+| [5142](5142.sh) | Ensure permissions on /etc/cron.weekly are configured | 2.4.1.5 | `linux.cron.cron_weekly_perms` |
+| [5143](5143.sh) | Ensure permissions on /etc/cron.monthly are configured | 2.4.1.6 | `linux.cron.cron_monthly_perms` |
+| [5144](5144.sh) | Ensure permissions on /etc/cron.d are configured | 2.4.1.7 | `linux.cron.cron_d_perms` |
+| [5145](5145.sh) | Ensure crontab is restricted to authorized users | 2.4.1.8 | `linux.cron.cron_restricted` |
+| [5146](5146.sh) | Ensure at is restricted to authorized users | 2.4.2.1 | `linux.cron.at_restricted` |
+| [5147](5147.sh) | Ensure journald service is enabled and active | 6.2.1.1 | `linux.logging.journald_enabled` |
+| [5148](5148.sh) | Ensure no world-writable files exist | 7.1.11 | `linux.files.no_world_writable_files` |
 
 ### Inventory collectors (10)
 

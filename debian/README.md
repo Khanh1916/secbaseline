@@ -30,7 +30,7 @@ sudo bash debian/11001.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (126)
+### Controls (137)
 
 CIS: recommendation numbers in the CIS Debian Linux 12 Benchmark v1.1.0.
 
@@ -162,6 +162,17 @@ CIS: recommendation numbers in the CIS Debian Linux 12 Benchmark v1.1.0.
 | [11134](11134.sh) | Ensure sudo commands use a pseudo-terminal | 5.2.2 | `linux.sudo.sudo_use_pty` |
 | [11135](11135.sh) | Ensure sudo has a log file | 5.2.3 | `linux.sudo.sudo_logfile` |
 | [11136](11136.sh) | Ensure access to the su command is restricted to an empty group | 5.2.7 | `linux.sudo.su_restricted` |
+| [11137](11137.sh) | Ensure the cron daemon is enabled and active | 2.4.1.1 | `linux.cron.cron_enabled` |
+| [11138](11138.sh) | Ensure permissions on /etc/crontab are configured | 2.4.1.2 | `linux.cron.crontab_perms` |
+| [11139](11139.sh) | Ensure permissions on /etc/cron.hourly are configured | 2.4.1.3 | `linux.cron.cron_hourly_perms` |
+| [11140](11140.sh) | Ensure permissions on /etc/cron.daily are configured | 2.4.1.4 | `linux.cron.cron_daily_perms` |
+| [11141](11141.sh) | Ensure permissions on /etc/cron.weekly are configured | 2.4.1.5 | `linux.cron.cron_weekly_perms` |
+| [11142](11142.sh) | Ensure permissions on /etc/cron.monthly are configured | 2.4.1.6 | `linux.cron.cron_monthly_perms` |
+| [11143](11143.sh) | Ensure permissions on /etc/cron.d are configured | 2.4.1.7 | `linux.cron.cron_d_perms` |
+| [11144](11144.sh) | Ensure crontab is restricted to authorized users | 2.4.1.8 | `linux.cron.cron_restricted` |
+| [11145](11145.sh) | Ensure at is restricted to authorized users | 2.4.2.1 | `linux.cron.at_restricted` |
+| [11146](11146.sh) | Ensure journald service is enabled and active | 6.1.1.1 | `linux.logging.journald_enabled` |
+| [11147](11147.sh) | Ensure no world-writable files exist | 7.1.11 | `linux.files.no_world_writable_files` |
 
 ### Inventory collectors (10)
 

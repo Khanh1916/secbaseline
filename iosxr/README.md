@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (17)
+### Controls (20)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -66,5 +66,8 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 | [9016](9016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
 | [9017](9017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
 | [9018](9018.sh) | Ensure log and debug messages carry date and time timestamps | `network.logging_timestamps` |
+| [9021](9021.sh) | Ensure CDP is disabled | `network.cdp_disabled` |
+| [9022](9022.sh) | Ensure LLDP is disabled | `network.lldp_disabled` |
+| [9023](9023.sh) | Ensure unicast reverse path forwarding (uRPF) verifies source addresses | `network.urpf_enabled` |
 
 <!-- END GENERATED -->

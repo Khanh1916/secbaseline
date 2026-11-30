@@ -103,7 +103,8 @@ collectors:
      security policy (`Set-SecurityPolicy` for `[System Access]`, `Set-UserRight`), audit
      subcategories by English name (`Set-AuditPolicy 'Process Creation' -Success`), services,
      firewall profiles, built-in accounts by RID, Defender, SMB server settings, event log
-     sizes and Windows Server Backup. Add a helper there, with its restore step, rather than
+     sizes, Windows Server Backup, optional features (`Set-OptionalFeature`) and the Windows LAPS
+     policy (`Set-LapsPolicy`). Add a helper there, with its restore step, rather than
      changing a setting directly in a case. A setup that exits 77 (`Skip-Case '<reason>'`) skips
      its case, for a state the runner cannot provide. Cases of a control run in name order.
      The checks run elevated, as the runner is; a case named `<verdict>-<case>-unelevated.ps1`

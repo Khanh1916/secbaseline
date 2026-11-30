@@ -1,6 +1,6 @@
 # Cisco IOS XE checks
 
-Offline configuration audit for Cisco IOS XE, IDs `7001–7015`. The checks never connect to a device:
+Offline configuration audit for Cisco IOS XE, IDs `7001–7020`. The checks never connect to a device:
 each one reads a saved configuration file (`show running-config`) and prints exactly `PASS` or `FAIL`,
 exiting `0` or `1` to match.
 
@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (14)
+### Controls (19)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -63,5 +63,10 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 | [7013](7013.sh) | Ensure logs are sent to central syslog/SIEM servers | `network.central_logging` |
 | [7014](7014.sh) | Ensure failed login attempts are limited | `network.login_attempts_limited` |
 | [7015](7015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
+| [7016](7016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
+| [7017](7017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
+| [7018](7018.sh) | Ensure log and debug messages carry date and time timestamps | `network.logging_timestamps` |
+| [7019](7019.sh) | Ensure TCP keepalives are enabled for incoming and outgoing sessions | `network.tcp_keepalives` |
+| [7020](7020.sh) | Ensure IP source routing is disabled | `network.source_route_disabled` |
 
 <!-- END GENERATED -->

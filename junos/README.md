@@ -1,6 +1,6 @@
 # Juniper Junos checks
 
-Offline configuration audit for Juniper Junos, IDs `8001–8015`. The checks never connect to a device:
+Offline configuration audit for Juniper Junos, IDs `8001–8017`. The checks never connect to a device:
 each one reads a saved configuration file (`show configuration | display set`) and prints exactly `PASS` or `FAIL`,
 exiting `0` or `1` to match.
 
@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (14)
+### Controls (16)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -63,5 +63,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_NAME=America/New_Yor
 | [8013](8013.sh) | Ensure logs are sent to central syslog/SIEM servers | `network.central_logging` |
 | [8014](8014.sh) | Ensure failed login attempts are limited | `network.login_attempts_limited` |
 | [8015](8015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
+| [8016](8016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
+| [8017](8017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
 
 <!-- END GENERATED -->

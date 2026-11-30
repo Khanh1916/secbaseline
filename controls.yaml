@@ -857,6 +857,21 @@ controls:
   - key: network.config_backup
     title: Ensure automatic configuration backup is configured
     ids: {iosxe: 7015, junos: 8015, iosxr: 9015, nxos: 10015}
+  - key: network.aaa_accounting
+    title: Ensure AAA accounting sends session and command records to a server
+    ids: {iosxe: 7016, junos: 8016, iosxr: 9016, nxos: 10016}
+  - key: network.ntp_authentication
+    title: Ensure NTP servers are authenticated with trusted keys
+    ids: {iosxe: 7017, junos: 8017, iosxr: 9017, nxos: 10017}
+  - key: network.logging_timestamps
+    title: Ensure log and debug messages carry date and time timestamps
+    ids: {iosxe: 7018, iosxr: 9018}
+  - key: network.tcp_keepalives
+    title: Ensure TCP keepalives are enabled for incoming and outgoing sessions
+    ids: {iosxe: 7019}
+  - key: network.source_route_disabled
+    title: Ensure IP source routing is disabled
+    ids: {iosxe: 7020}
 
 collectors:
   - key: collect.ssh_keys

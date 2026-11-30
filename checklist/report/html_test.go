@@ -53,6 +53,23 @@ func TestWriteHTMLNotApplicable(t *testing.T) {
 	}
 }
 
+func TestWriteHTMLCIS(t *testing.T) {
+	var b strings.Builder
+	if err := WriteHTML(&b, sampleReport()); err != nil {
+		t.Fatal(err)
+	}
+	html := b.String()
+	for _, want := range []string{
+		"Benchmark <b>CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0</b>",
+		`<div class="key">linux.ssh.b · CIS 5.1.14, 5.1.20</div>`,
+		`<div class="key">linux.ssh.a</div>`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("HTML missing %q", want)
+		}
+	}
+}
+
 func TestWriteHTMLWithoutScore(t *testing.T) {
 	rep := &runner.Report{
 		SchemaVersion: runner.SchemaVersion,

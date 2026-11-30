@@ -42,6 +42,12 @@ collectors:
   the rsh control onward their IDs are one lower than the RHEL index.
 - **Platforms** set how scripts run (`linux`/`network` with bash, `windows` with PowerShell) and
   which `/etc/os-release` IDs select them.
+- **Benchmarks** name the CIS benchmark each platform's reports cite. A control lists the
+  recommendations it checks per benchmark: `cis: {cis_rhel9: 5.1.20, cis_ubuntu2404: [1.6.1,
+  1.6.2]}`. Take the numbers from the public mappings named in `controls.yaml` (ComplianceAsCode
+  `controls/cis_*.yml` and `products/rhel9/controls/cis_rhel9.yml`, HardeningKitty's CIS finding
+  lists), never from memory, and leave a benchmark out when it has no matching recommendation.
+  When a benchmark moves to a new version, update its title and every number in one change.
 
 ## Adding or changing a control
 

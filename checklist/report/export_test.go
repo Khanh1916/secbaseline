@@ -15,15 +15,17 @@ func sampleReport() *runner.Report {
 	return &runner.Report{
 		SchemaVersion: runner.SchemaVersion,
 		Tool:          runner.Tool{Name: "checklist", Version: "test"},
-		Platform:      runner.PlatformInfo{Key: "ubuntu", Name: "Ubuntu", Kind: "linux"},
-		Host:          runner.Host{Hostname: "web01"},
-		StartedAt:     time.Date(2026, 10, 27, 8, 0, 0, 0, time.UTC),
-		FinishedAt:    time.Date(2026, 10, 27, 8, 0, 2, 0, time.UTC),
-		DurationMS:    2000,
-		Summary:       runner.Summary{Total: 5, Pass: 1, Fail: 1, Error: 1, Waived: 1, NotApplicable: 1, Score: 50},
+		Platform: runner.PlatformInfo{Key: "ubuntu", Name: "Ubuntu", Kind: "linux",
+			Benchmark: "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0"},
+		Host:       runner.Host{Hostname: "web01"},
+		StartedAt:  time.Date(2026, 10, 27, 8, 0, 0, 0, time.UTC),
+		FinishedAt: time.Date(2026, 10, 27, 8, 0, 2, 0, time.UTC),
+		DurationMS: 2000,
+		Summary:    runner.Summary{Total: 5, Pass: 1, Fail: 1, Error: 1, Waived: 1, NotApplicable: 1, Score: 50},
 		Checks: []runner.CheckResult{
 			{Key: "linux.ssh.a", ID: "1075", Title: "Ensure A", Section: "ssh", Status: runner.StatusPass, DurationMS: 5},
-			{Key: "linux.ssh.b", ID: "1076", Title: "Ensure B", Section: "ssh", Status: runner.StatusFail, Message: "B is off", Details: []string{"x=1"}, ExitCode: 1},
+			{Key: "linux.ssh.b", ID: "1076", Title: "Ensure B", Section: "ssh", Status: runner.StatusFail, Message: "B is off", Details: []string{"x=1"}, ExitCode: 1,
+				CIS: []string{"5.1.14", "5.1.20"}},
 			{Key: "linux.auth.c", ID: "1085", Title: "Ensure C", Section: "auth", Status: runner.StatusError, Error: "timed out", ExitCode: -1},
 			{Key: "linux.filesystem.d", ID: "1004", Title: "Ensure D", Section: "filesystem", Status: runner.StatusWaived, Message: "no /tmp",
 				Waiver: &runner.Waiver{Reason: "single-partition cloud image", ApprovedBy: "secteam", Expires: "2027-06-30"}},
@@ -42,9 +44,15 @@ func TestSARIF(t *testing.T) {
 		Version string
 		Runs    []struct {
 			Tool struct {
-				Driver struct{ Rules []struct{ ID string } }
+				Driver struct {
+					Rules []struct {
+						ID         string
+						Properties struct{ CIS []string }
+					}
+				}
 			}
-			Results []struct {
+			Properties struct{ Benchmark string }
+			Results    []struct {
 				RuleID              string
 				Level               string
 				Message             struct{ Text string }
@@ -74,6 +82,12 @@ func TestSARIF(t *testing.T) {
 	}
 	if len(waived.Suppressions) != 1 || waived.Suppressions[0].Justification != "single-partition cloud image" {
 		t.Errorf("waived result = %+v", waived)
+	}
+	if rules := run.Tool.Driver.Rules; strings.Join(rules[1].Properties.CIS, ",") != "5.1.14,5.1.20" || rules[0].Properties.CIS != nil {
+		t.Errorf("rule CIS references = %v, %v", rules[1].Properties.CIS, rules[0].Properties.CIS)
+	}
+	if run.Properties.Benchmark != "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0" {
+		t.Errorf("run benchmark = %q", run.Properties.Benchmark)
 	}
 }
 
@@ -134,6 +148,13 @@ func TestCSV(t *testing.T) {
 	}
 	if len(rows) != 6 || rows[0][0] != "platform" || rows[4][6] != "waived" || rows[4][9] != "single-partition cloud image" ||
 		rows[5][6] != "not_applicable" {
+		t.Fatalf("rows = %v", rows)
+	}
+	// New columns come last; only checks with references name the benchmark.
+	if h := rows[0]; h[15] != "cis" || h[16] != "benchmark" || h[14] != "started_at" {
+		t.Fatalf("header = %v", h)
+	}
+	if rows[2][15] != "5.1.14, 5.1.20" || rows[2][16] != "CIS Ubuntu Linux 24.04 LTS Benchmark v1.0.0" || rows[1][15] != "" || rows[1][16] != "" {
 		t.Fatalf("rows = %v", rows)
 	}
 }

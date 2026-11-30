@@ -27,6 +27,9 @@
 
 - **149 CIS-style controls on 12 platforms**: Ubuntu, Debian, RHEL, Rocky Linux, CentOS, SUSE,
   Oracle Linux, Windows, Cisco IOS XE / IOS XR / NX-OS and Juniper Junos.
+- **CIS references**: reports and the platform READMEs give each check the recommendation numbers
+  of the platform's CIS benchmark: RHEL 9 v2.0.0 (also cited by Rocky Linux, CentOS and Oracle
+  Linux), Ubuntu 24.04 v1.0.0, Debian 12 v1.1.0 and Windows Server 2022 v4.0.0.
 - **One self-contained binary**: `checklist` runs the checks in parallel, writes JSON and
   standalone HTML reports, and needs no Python, database or internet access.
 - **Policies with expiring waivers**: choose which controls apply to a group of hosts and record
@@ -240,6 +243,11 @@ gh attestation verify oci://ghcr.io/khanh1916/secbaseline:latest --repo Khanh191
 
 - Windows password complexity, reversible encryption, user rights and audit policy checks need
   an elevated session; without one they report `FAIL` with the reason.
+- CIS recommendation numbers are taken from public mappings, not from the benchmarks themselves:
+  ComplianceAsCode for Linux and the HardeningKitty CIS lists for Windows. A control cites a
+  recommendation when it checks the same setting; its threshold may differ (see the control's
+  title). SUSE and the network platforms cite no benchmark, because no public mapping of a
+  current benchmark was found for them.
 
 ## Author
 

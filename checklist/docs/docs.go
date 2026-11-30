@@ -61,10 +61,21 @@ func table(cat *catalog.Catalog, platform string) string {
 	var b strings.Builder
 	controls := cat.ControlsFor(platform)
 	fmt.Fprintf(&b, "\n### Controls (%d)\n\n", len(controls))
-	b.WriteString("| ID | Control | Key |\n|---:|---|---|\n")
-	for _, it := range controls {
-		id := it.IDs[platform]
-		fmt.Fprintf(&b, "| [%d](%d%s) | %s | `%s` |\n", id, id, p.Extension(), escape(it.Title), it.Key)
+	if bench := cat.BenchmarkFor(platform); bench != "" {
+		// The CIS column holds the recommendations of the platform's benchmark.
+		fmt.Fprintf(&b, "CIS: recommendation numbers in the %s.\n\n", cat.Benchmarks[bench].Title)
+		b.WriteString("| ID | Control | CIS | Key |\n|---:|---|---|---|\n")
+		for _, it := range controls {
+			id := it.IDs[platform]
+			fmt.Fprintf(&b, "| [%d](%d%s) | %s | %s | `%s` |\n", id, id, p.Extension(), escape(it.Title),
+				strings.Join(cat.CISFor(it, platform), ", "), it.Key)
+		}
+	} else {
+		b.WriteString("| ID | Control | Key |\n|---:|---|---|\n")
+		for _, it := range controls {
+			id := it.IDs[platform]
+			fmt.Fprintf(&b, "| [%d](%d%s) | %s | `%s` |\n", id, id, p.Extension(), escape(it.Title), it.Key)
+		}
 	}
 	if collectors := cat.CollectorsFor(platform); len(collectors) > 0 {
 		fmt.Fprintf(&b, "\n### Inventory collectors (%d)\n\n", len(collectors))

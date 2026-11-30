@@ -39,7 +39,11 @@ collectors:
   stay comparable.
 - **IDs** are script file names (`ubuntu: 1075` is `ubuntu/1075.sh`). They are explicit because
   families do not align by index: Ubuntu and Debian have no separate NIS client control, so from
-  the rsh control onward their IDs are one lower than the RHEL index.
+  the rsh control onward their IDs are one lower than the RHEL index. Linux controls added after
+  the collectors continue past them with one index for every platform: control N of that range is
+  `ubuntu: 1100+N`, `debian: 11100+N`, `redhat: 2101+N`, `rocky: 3101+N`, `centos: 5101+N`,
+  `suse: 300+N` and `oraclelinux: 6100+N` (Oracle Linux continues after its collectors at
+  `6091`–`6100`, because `191`–`200` would run into SUSE).
 - **Platforms** set how scripts run (`linux`/`network` with bash, `windows` with PowerShell) and
   which `/etc/os-release` IDs select them.
 - **Benchmarks** name the CIS benchmark each platform's reports cite. A control lists the

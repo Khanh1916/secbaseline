@@ -1,6 +1,6 @@
 # SUSE Linux Enterprise / openSUSE checks
 
-CIS-style hardening checks for SUSE Linux Enterprise / openSUSE, IDs `200–290`. Inventory collectors `291–300` are served by the Go binary (`checklist <id>`), not by scripts here.
+CIS-style hardening checks for SUSE Linux Enterprise / openSUSE, IDs `200–290` and `301–336`. Inventory collectors `291–300` are served by the Go binary (`checklist <id>`), not by scripts here.
 
 Each script runs on the target host with no arguments, prints optional `INFO:` detail
 lines followed by exactly one `PASS: <reason>`, `FAIL: <reason>` or `NA: <reason>` line, and exits
@@ -30,7 +30,7 @@ sudo bash suse/200.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (91)
+### Controls (127)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -125,6 +125,42 @@ sudo bash suse/200.sh; echo "exit=$?"
 | [288](288.sh) | Ensure minimum days between password changes is 1 or more | `linux.auth.pass_min_days` |
 | [289](289.sh) | Ensure password expiration warning is 7 days or more | `linux.auth.pass_warn_age` |
 | [290](290.sh) | Ensure the inactive password lock (INACTIVE) is configured | `linux.auth.inactive_lock` |
+| [301](301.sh) | Ensure SSH PermitEmptyPasswords is disabled | `linux.ssh.ssh_permit_empty_passwords_disabled` |
+| [302](302.sh) | Ensure SSH IgnoreRhosts is enabled | `linux.ssh.ssh_ignore_rhosts_enabled` |
+| [303](303.sh) | Ensure SSH HostbasedAuthentication is disabled | `linux.ssh.ssh_hostbased_auth_disabled` |
+| [304](304.sh) | Ensure SSH PermitUserEnvironment is disabled | `linux.ssh.ssh_permit_user_environment_disabled` |
+| [305](305.sh) | Ensure SSH GSSAPIAuthentication is disabled | `linux.ssh.ssh_gssapi_auth_disabled` |
+| [306](306.sh) | Ensure SSH UsePAM is enabled | `linux.ssh.ssh_use_pam_enabled` |
+| [307](307.sh) | Ensure SSH LoginGraceTime is one minute or less | `linux.ssh.ssh_login_grace_time` |
+| [308](308.sh) | Ensure SSH ClientAliveInterval and ClientAliveCountMax are configured | `linux.ssh.ssh_client_alive_configured` |
+| [309](309.sh) | Ensure SSH MaxStartups is 10:30:60 or more restrictive | `linux.ssh.ssh_max_startups` |
+| [310](310.sh) | Ensure SSH MaxSessions is 10 or less | `linux.ssh.ssh_max_sessions` |
+| [311](311.sh) | Ensure an SSH warning banner is configured | `linux.ssh.ssh_banner_configured` |
+| [312](312.sh) | Ensure SSH does not offer weak ciphers | `linux.ssh.ssh_weak_ciphers_disabled` |
+| [313](313.sh) | Ensure SSH does not offer weak MACs | `linux.ssh.ssh_weak_macs_disabled` |
+| [314](314.sh) | Ensure SSH does not offer SHA-1 key exchange | `linux.ssh.ssh_weak_kex_disabled` |
+| [315](315.sh) | Ensure permissions on SSH host private keys are configured | `linux.ssh.ssh_host_private_key_perms` |
+| [316](316.sh) | Ensure root is the only UID 0 account | `linux.accounts.root_only_uid0` |
+| [317](317.sh) | Ensure accounts in /etc/passwd use shadowed passwords | `linux.accounts.shadowed_passwords` |
+| [318](318.sh) | Ensure no account has an empty password | `linux.accounts.no_empty_passwords` |
+| [319](319.sh) | Ensure no duplicate UIDs exist | `linux.accounts.no_duplicate_uids` |
+| [320](320.sh) | Ensure no duplicate GIDs exist | `linux.accounts.no_duplicate_gids` |
+| [321](321.sh) | Ensure no duplicate user names exist | `linux.accounts.no_duplicate_user_names` |
+| [322](322.sh) | Ensure no duplicate group names exist | `linux.accounts.no_duplicate_group_names` |
+| [323](323.sh) | Ensure all groups in /etc/passwd exist in /etc/group | `linux.accounts.groups_exist` |
+| [324](324.sh) | Ensure permissions on /etc/passwd are configured | `linux.files.passwd_perms` |
+| [325](325.sh) | Ensure permissions on /etc/passwd- are configured | `linux.files.passwd_backup_perms` |
+| [326](326.sh) | Ensure permissions on /etc/group are configured | `linux.files.group_perms` |
+| [327](327.sh) | Ensure permissions on /etc/group- are configured | `linux.files.group_backup_perms` |
+| [328](328.sh) | Ensure permissions on /etc/shadow are configured | `linux.files.shadow_perms` |
+| [329](329.sh) | Ensure permissions on /etc/shadow- are configured | `linux.files.shadow_backup_perms` |
+| [330](330.sh) | Ensure permissions on /etc/gshadow are configured | `linux.files.gshadow_perms` |
+| [331](331.sh) | Ensure permissions on /etc/gshadow- are configured | `linux.files.gshadow_backup_perms` |
+| [332](332.sh) | Ensure no files or directories without an owner and a group exist | `linux.files.no_unowned_files` |
+| [333](333.sh) | Ensure sudo is installed | `linux.sudo.sudo_installed` |
+| [334](334.sh) | Ensure sudo commands use a pseudo-terminal | `linux.sudo.sudo_use_pty` |
+| [335](335.sh) | Ensure sudo has a log file | `linux.sudo.sudo_logfile` |
+| [336](336.sh) | Ensure access to the su command is restricted to an empty group | `linux.sudo.su_restricted` |
 
 ### Inventory collectors (10)
 

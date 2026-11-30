@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (19)
+### Controls (22)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -68,5 +68,8 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 | [7018](7018.sh) | Ensure log and debug messages carry date and time timestamps | `network.logging_timestamps` |
 | [7019](7019.sh) | Ensure TCP keepalives are enabled for incoming and outgoing sessions | `network.tcp_keepalives` |
 | [7020](7020.sh) | Ensure IP source routing is disabled | `network.source_route_disabled` |
+| [7021](7021.sh) | Ensure CDP is disabled | `network.cdp_disabled` |
+| [7022](7022.sh) | Ensure LLDP is disabled | `network.lldp_disabled` |
+| [7023](7023.sh) | Ensure unicast reverse path forwarding (uRPF) verifies source addresses | `network.urpf_enabled` |
 
 <!-- END GENERATED -->

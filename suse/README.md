@@ -30,7 +30,7 @@ sudo bash suse/200.sh; echo "exit=$?"
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (127)
+### Controls (138)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -161,6 +161,17 @@ sudo bash suse/200.sh; echo "exit=$?"
 | [334](334.sh) | Ensure sudo commands use a pseudo-terminal | `linux.sudo.sudo_use_pty` |
 | [335](335.sh) | Ensure sudo has a log file | `linux.sudo.sudo_logfile` |
 | [336](336.sh) | Ensure access to the su command is restricted to an empty group | `linux.sudo.su_restricted` |
+| [337](337.sh) | Ensure the cron daemon is enabled and active | `linux.cron.cron_enabled` |
+| [338](338.sh) | Ensure permissions on /etc/crontab are configured | `linux.cron.crontab_perms` |
+| [339](339.sh) | Ensure permissions on /etc/cron.hourly are configured | `linux.cron.cron_hourly_perms` |
+| [340](340.sh) | Ensure permissions on /etc/cron.daily are configured | `linux.cron.cron_daily_perms` |
+| [341](341.sh) | Ensure permissions on /etc/cron.weekly are configured | `linux.cron.cron_weekly_perms` |
+| [342](342.sh) | Ensure permissions on /etc/cron.monthly are configured | `linux.cron.cron_monthly_perms` |
+| [343](343.sh) | Ensure permissions on /etc/cron.d are configured | `linux.cron.cron_d_perms` |
+| [344](344.sh) | Ensure crontab is restricted to authorized users | `linux.cron.cron_restricted` |
+| [345](345.sh) | Ensure at is restricted to authorized users | `linux.cron.at_restricted` |
+| [346](346.sh) | Ensure journald service is enabled and active | `linux.logging.journald_enabled` |
+| [347](347.sh) | Ensure no world-writable files exist | `linux.files.no_world_writable_files` |
 
 ### Inventory collectors (10)
 

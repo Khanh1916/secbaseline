@@ -303,6 +303,32 @@ function Install-ServerFeature([string]$Name) {
     if (-not $result.Success) { Skip-Case "$Name could not be installed" }
 }
 
+# Set-OptionalFeature turns a Windows optional feature on or off without a
+# restart. Turning off a feature this Windows does not have changes nothing;
+# a case that needs it on is skipped, and so is one whose change would need a
+# restart.
+function Set-OptionalFeature([string]$Name, [bool]$Enabled) {
+    # Asking for a name this Windows does not know is an error: filter the list.
+    $feature = Get-WindowsOptionalFeature -Online | Where-Object { $_.FeatureName -eq $Name }
+    if (-not $feature) {
+        if ($Enabled) { Skip-Case "this Windows has no optional feature $Name" }
+        return
+    }
+    $wasEnabled = [string]$feature.State -eq 'Enabled'
+    if ($wasEnabled -eq $Enabled) { return }
+    Add-Undo @{ Kind = 'feature'; Name = $Name; Enabled = $wasEnabled }
+    try {
+        if ($Enabled) {
+            $result = Enable-WindowsOptionalFeature -Online -FeatureName $Name -All -NoRestart
+        } else {
+            $result = Disable-WindowsOptionalFeature -Online -FeatureName $Name -NoRestart
+        }
+    } catch {
+        Skip-Case "$Name could not be changed: $_"
+    }
+    if ($result.RestartNeeded) { Skip-Case "changing $Name needs a restart" }
+}
+
 function Install-WindowsServerBackup {
     if (Get-Command Get-WBPolicy -ErrorAction SilentlyContinue) { return }
     Install-ServerFeature Windows-Server-Backup
@@ -318,6 +344,26 @@ function Set-BackupPolicy($Policy) {
     if ($null -eq $Policy) { return }
     Add-Undo @{ Kind = 'backup' }
     Set-WBPolicy -Policy $Policy -Force
+}
+
+# --- Windows LAPS -----------------------------------------------------------
+
+# Set-LapsPolicy makes the given settings the Windows LAPS Group Policy and
+# removes every other value of the LAPS policy roots, so that Group Policy is
+# the root LAPS uses (the CSP root comes before it, the local configuration
+# after it). Without settings no LAPS policy is left.
+function Set-LapsPolicy([hashtable]$Settings = @{}) {
+    $gpo = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\LAPS'
+    $roots = 'HKLM:\SOFTWARE\Microsoft\Policies\LAPS', $gpo, 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\LAPS\Config'
+    foreach ($root in $roots) {
+        $key = Get-Item -LiteralPath $root -ErrorAction SilentlyContinue
+        if (-not $key) { continue }
+        foreach ($name in $key.GetValueNames()) {
+            if (-not $name) { continue }
+            if ($root -ne $gpo -or -not $Settings.ContainsKey($name)) { Remove-RegistryValue $root $name }
+        }
+    }
+    foreach ($name in $Settings.Keys) { Set-RegistryValue $gpo $name $Settings[$name] }
 }
 
 # --- Checks without elevation -----------------------------------------------
@@ -397,6 +443,13 @@ function Restore-Entry([hashtable]$e) {
             if ($LASTEXITCODE -ne 0) { throw "wevtutil sl $($e.Log) failed with exit code $LASTEXITCODE" }
         }
         'backup' { if (Get-WBPolicy -ErrorAction SilentlyContinue) { Remove-WBPolicy -All -Force } }
+        'feature' {
+            if ($e.Enabled) {
+                Enable-WindowsOptionalFeature -Online -FeatureName $e.Name -All -NoRestart | Out-Null
+            } else {
+                Disable-WindowsOptionalFeature -Online -FeatureName $e.Name -NoRestart | Out-Null
+            }
+        }
         default { throw "unknown undo entry $($e.Kind)" }
     }
 }

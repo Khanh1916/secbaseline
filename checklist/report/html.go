@@ -23,7 +23,7 @@ var sectionNames = map[string]string{
 	"defender": "Antivirus", "accounts": "Accounts", "lockout": "Account lockout",
 	"uac": "User Account Control", "credentials": "Credential protection", "remote": "Remote access",
 	"session": "Session", "encryption": "Encryption", "files": "File permissions",
-	"sudo": "Privilege escalation",
+	"sudo": "Privilege escalation", "cron": "Job scheduling",
 }
 
 var page = template.Must(template.New("report").Funcs(template.FuncMap{

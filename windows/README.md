@@ -45,7 +45,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File windows\4001.ps1; "exit=$LAS
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (68)
+### Controls (76)
 
 CIS: recommendation numbers in the CIS Microsoft Windows Server 2022 Benchmark v4.0.0.
 
@@ -119,6 +119,14 @@ CIS: recommendation numbers in the CIS Microsoft Windows Server 2022 Benchmark v
 | [4076](4076.ps1) | Ensure 'Security State Change' auditing includes Success | 17.9.3 | `windows.audit.security_state_change` |
 | [4077](4077.ps1) | Ensure 'Security System Extension' auditing includes Success | 17.9.4 | `windows.audit.security_system_extension` |
 | [4078](4078.ps1) | Ensure 'System Integrity' auditing includes Success and Failure | 17.9.5 | `windows.audit.system_integrity` |
+| [4079](4079.ps1) | Ensure virtualization-based security is turned on and requires Secure Boot | 18.9.5.1, 18.9.5.2 | `windows.hardening.vbs_enabled` |
+| [4080](4080.ps1) | Ensure virtualization-based protection of code integrity (memory integrity) is turned on | 18.9.5.3 | `windows.hardening.memory_integrity` |
+| [4081](4081.ps1) | Ensure Credential Guard is turned on | 18.9.5.5 | `windows.credentials.credential_guard` |
+| [4082](4082.ps1) | Ensure Windows LAPS backs up the local administrator password | 18.9.25.1 | `windows.accounts.laps_backup` |
+| [4083](4083.ps1) | Ensure Windows LAPS encrypts the password and enforces its maximum age | 18.9.25.2, 18.9.25.3 | `windows.accounts.laps_password_protection` |
+| [4084](4084.ps1) | Ensure Windows LAPS passwords are complex, at least 15 characters long and at most 30 days old | 18.9.25.4, 18.9.25.5, 18.9.25.6 | `windows.accounts.laps_password_settings` |
+| [4085](4085.ps1) | Ensure Windows LAPS resets the password within 8 hours after it is used | 18.9.25.7, 18.9.25.8 | `windows.accounts.laps_post_authentication` |
+| [4086](4086.ps1) | Ensure the Windows PowerShell 2.0 feature is removed |  | `windows.hardening.powershell_v2_removed` |
 
 ### Inventory collectors (10)
 

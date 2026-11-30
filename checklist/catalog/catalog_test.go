@@ -55,14 +55,14 @@ func TestLoadRepositoryCatalog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := len(c.ControlsFor("redhat")); got != 127 {
-		t.Errorf("redhat controls = %d, want 127", got)
+	if got := len(c.ControlsFor("redhat")); got != 138 {
+		t.Errorf("redhat controls = %d, want 138", got)
 	}
-	if got := len(c.ControlsFor("ubuntu")); got != 126 {
-		t.Errorf("ubuntu controls = %d, want 126", got)
+	if got := len(c.ControlsFor("ubuntu")); got != 137 {
+		t.Errorf("ubuntu controls = %d, want 137", got)
 	}
-	if got := len(c.ControlsFor("iosxe")); got != 19 {
-		t.Errorf("iosxe controls = %d, want 19", got)
+	if got := len(c.ControlsFor("iosxe")); got != 22 {
+		t.Errorf("iosxe controls = %d, want 22", got)
 	}
 	if got := len(c.CollectorsFor("oraclelinux")); got != 10 {
 		t.Errorf("oraclelinux collectors = %d, want 10", got)

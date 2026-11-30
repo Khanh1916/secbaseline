@@ -45,7 +45,7 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 
 <!-- BEGIN GENERATED: checklist docs -->
 
-### Controls (16)
+### Controls (19)
 
 | ID | Control | Key |
 |---:|---|---|
@@ -65,5 +65,8 @@ CHECKLIST_SIEM_SERVERS="10.0.0.5:514 10.0.0.6" CHECKLIST_TZ_OFFSET=-5 \
 | [10015](10015.sh) | Ensure automatic configuration backup is configured | `network.config_backup` |
 | [10016](10016.sh) | Ensure AAA accounting sends session and command records to a server | `network.aaa_accounting` |
 | [10017](10017.sh) | Ensure NTP servers are authenticated with trusted keys | `network.ntp_authentication` |
+| [10021](10021.sh) | Ensure CDP is disabled | `network.cdp_disabled` |
+| [10022](10022.sh) | Ensure LLDP is disabled | `network.lldp_disabled` |
+| [10023](10023.sh) | Ensure unicast reverse path forwarding (uRPF) verifies source addresses | `network.urpf_enabled` |
 
 <!-- END GENERATED -->

@@ -3,10 +3,10 @@
 # Every file and directory on a local filesystem must belong to an existing
 # user and group. Scan every local filesystem (network mounts are skipped by df
 # --local; -xdev keeps each find on its own filesystem so nothing is scanned
-# twice) except devtmpfs: device nodes belong to the kernel and udev, and in a
-# container to groups of the host.
-files=$(df --local -P -x devtmpfs 2>/dev/null | awk 'NR > 1 {print $6}' | while read -r mnt; do
-  find "$mnt" -xdev \( -nouser -o -nogroup \) -print 2>/dev/null
+# twice). Device nodes are left out: the kernel and udev own them, and in a
+# container they keep the groups of the host.
+files=$(df --local -P 2>/dev/null | awk 'NR > 1 {print $6}' | while read -r mnt; do
+  find "$mnt" -xdev ! -type b ! -type c \( -nouser -o -nogroup \) -print 2>/dev/null
 done | sort -u)
 
 if [ -n "$files" ]; then

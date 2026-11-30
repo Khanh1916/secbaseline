@@ -179,7 +179,10 @@ func TestLinuxCases(t *testing.T) {
 const caseRoot = "/opt/secbaseline"
 
 func runCase(t *testing.T, image, platform string, c caseFile) {
+	// docker cp can keep the copying user's UID (1001 on GitHub runners), which
+	// does not exist in the image; the tree belongs to root, as on a host.
 	script := fmt.Sprintf(`set -e
+chown -R 0:0 %[1]s /usr/local/bin/checklist
 cd %[1]s
 (. checklist/runner/testdata/linux-setup.sh; . %[2]s) >&2
 checklist run --root %[1]s -p %[3]s --only %[4]s --no-collectors -o /tmp/case.json >&2
